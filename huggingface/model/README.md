@@ -20,7 +20,7 @@ base_model: openai/whisper-tiny
 
 **Xora Whisper AI** is `openai/whisper-tiny` fine-tuned on Hindi speech (FLEURS `hi_in`), built for an offline, on-device voice-command assistant on phones. It listens in Hindi / Hinglish / English and feeds a tiny intent classifier ([Tiny Intent v3](https://huggingface.co/mohddanish305/tiny-intent-v3-onnx), 96.2% test accuracy) that understands 16 daily voice commands — calls, alarm, timer, weather, apps.
 
-Made by Danish Sheikh. Part of the [voice-command-ai](GITHUB_REPO_URL_HERE) project · Flutter package: [flutter_voice_intent v0.2.0](https://pub.dev/packages/flutter_voice_intent).
+Made by Mohd Danish. Part of the [voice-command-ai](GITHUB_REPO_URL_HERE) project · Flutter package: [flutter_voice_intent v0.2.0](https://pub.dev/packages/flutter_voice_intent).
 
 ## 📊 Benchmark
 
@@ -97,4 +97,4 @@ See the [Flutter package](https://pub.dev/packages/flutter_voice_intent) for the
 
 ## 📝 License
 
-MIT. Copyright 2026 Danish Sheikh.
+MIT. Copyright 2026 Mohd Danish.

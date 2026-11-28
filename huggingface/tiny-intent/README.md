@@ -130,4 +130,4 @@ Per-intent F1 (clean test): get_date 0.958, reject_call 0.921, end_call 0.912, m
 
 ## 📝 License
 
-MIT. Copyright 2026 Danish Sheikh.
+MIT. Copyright 2026 Mohd Danish.

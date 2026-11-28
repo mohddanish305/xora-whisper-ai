@@ -142,7 +142,7 @@ print(understand("mujhe ek joke sunao"))  # -> unknown, use the cloud fallback
 ```
 voice_command_ai/
 ├── README.md                  # this file
-├── LICENSE                    # MIT, © 2026 Danish Sheikh
+├── LICENSE                    # MIT, © 2026 Mohd Danish
 ├── data/
 │   ├── train_v3.csv           # 2,629 rows (train, v3 — latest)
 │   ├── train_v2.csv           # 2,316 rows
@@ -203,4 +203,4 @@ The whole model must stay **under 100 MB** (the user's rule). Tiny Intent v3: 1.
 
 ## 📝 License
 
-MIT — see [LICENSE](LICENSE). Copyright 2026 Danish Sheikh.
+MIT — see [LICENSE](LICENSE). Copyright 2026 Mohd Danish.

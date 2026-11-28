@@ -6,7 +6,7 @@ AI, fine-tuned Whisper-tiny Hindi) → **understand** (Tiny Intent v3,
 (male/female Indian-accent TTS). Plus **read a document aloud** (ML Kit
 OCR) and **describe a picture** (BLIP caption → Hindi).
 
-Built for Danish Sheikh's combined Tiny Intent Model.
+Built for Mohd Danish's combined Tiny Intent Model.
 
 ## Verified numbers (do not change without re-measuring)
 

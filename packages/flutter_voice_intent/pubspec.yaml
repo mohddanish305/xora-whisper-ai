@@ -4,7 +4,7 @@ description: >-
   Whisper-tiny Hindi, 79.5 MB, WER 68.1%) for listening, Tiny Intent v3
   CNN (96.2% test accuracy) for understanding, OCR document reading +
   image description, and male/female Indian-accent TTS (speaking).
-  Built for Danish Sheikh's combined Tiny Intent Model.
+  Built for Mohd Danish's combined Tiny Intent Model.
 version: 0.2.0
 homepage: https://github.com/danishappdev/flutter_voice_intent
 repository: https://github.com/danishappdev/flutter_voice_intent

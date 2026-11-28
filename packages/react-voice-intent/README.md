@@ -6,7 +6,7 @@ browser) → **act** (alarms, timers, apps) → **speak** (male/female
 Indian-accent TTS). Plus **read a document aloud** (Tesseract.js OCR)
 and **describe a picture** (Xenova BLIP, in-browser).
 
-Built for Danish Sheikh's combined Tiny Intent Model.
+Built for Mohd Danish's combined Tiny Intent Model.
 
 ## Verified numbers (do not change without re-measuring)
 

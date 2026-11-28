@@ -94,4 +94,4 @@ print(test.head())
 
 ## License
 
-MIT. Copyright 2026 Danish Sheikh.
+MIT. Copyright 2026 Mohd Danish.
