@@ -48,7 +48,7 @@ Languages: Hindi in Devanagari, Hinglish in Roman script, and English.
 
 | File | Size | Note |
 | --- | --- | --- |
-| `intent_model_int8.onnx` | 1.10 MB | **The model to use** (int8 quantized) — ⏳ pending, still only in Drive `model_v3/` |
+| `intent_model_int8.onnx` | 1.10 MB | **The model to use** (int8 quantized) |
 | `vocab.json` | 9,530 bytes | Word vocab, 608 words |
 | `labels.json` | 308 bytes | Intent id → name map |
 | `config.json` | | Labels, max_len, model info |
