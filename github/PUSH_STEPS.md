@@ -5,7 +5,7 @@ Simple steps, Hinglish me. Pehle GitHub account me login raho.
 ## 1. GitHub pe naya repo banao
 
 1. github.com pe jao > top right `+` > `New repository`.
-2. Repository name: `voice_command_ai`
+2. Repository name: `xora-whisper-ai`
 3. Description: `Tiny offline voice-command model (Hindi / Hinglish / English) — Tiny CNN, ONNX int8, Flutter + React`
 4. Public select karo.
 5. `Add a README file` ko **tick mat karo** — README humare paas pehle se hai.
@@ -13,10 +13,10 @@ Simple steps, Hinglish me. Pehle GitHub account me login raho.
 
 ## 2. Apne computer / VM pe push karo
 
-Terminal me, `voice_command_ai` folder ke andar:
+Terminal me, `xora-whisper-ai` folder ke andar:
 
 ```bash
-cd voice_command_ai
+cd xora-whisper-ai
 git init
 git add .
 git status
@@ -25,11 +25,11 @@ git status
 # Agar model abhi nahi aaya, to wo baad me alag commit me aayega — theek hai.
 git commit -m "v1: Tiny CNN intent model, dataset (2594 sentences), Colab notebook"
 git branch -M main
-git remote add origin https://github.com/<tumhara-username>/voice_command_ai.git
+git remote add origin https://github.com/mohddanish305/xora-whisper-ai.git
 git push -u origin main
 ```
 
-`<tumhara-username>` ki jagah apna GitHub username likho.
+`mohddanish305` ki jagah apna GitHub username likho.
 
 ## 3. Baad me update kaise karein
 
