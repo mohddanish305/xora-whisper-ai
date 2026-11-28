@@ -198,6 +198,7 @@ The whole model must stay **under 100 MB** (the user's rule). Tiny Intent v3: 1.
 | 📦 Flutter package | [pub.dev/packages/flutter_voice_intent](https://pub.dev/packages/flutter_voice_intent) |
 | 🤗 Xora Whisper AI (HF) | [mohddanish305/xora-whisper-ai](https://huggingface.co/mohddanish305/xora-whisper-ai) — live, 6 files, 79.5 MB |
 | 🤗 Xora ONNX (HF) | `mohddanish305/xora-whisper-ai-onnx` (conversion pending) |
+| 📊 Xora Whisper AI (Kaggle) | [mohddanish305/xora-whisper-ai](https://www.kaggle.com/models/mohddanish305/xora-whisper-ai) — live, public, MIT, 6 files |
 | 🤗 Dataset (HF) | `mohddanish305/voice-command-intents-hindi-hinglish-english` |
 | 💬 Voice Assistant demo | Web demo (Space: `voice-assistant`) — mic button, Hindi/Hinglish/English |
 
