@@ -20,7 +20,7 @@ base_model: openai/whisper-tiny
 
 **Xora Whisper AI** is `openai/whisper-tiny` fine-tuned on Hindi speech (FLEURS `hi_in`), built for an offline, on-device voice-command assistant on phones. It listens in Hindi / Hinglish / English and feeds a tiny intent classifier ([Tiny Intent v3](https://huggingface.co/mohddanish305/tiny-intent-v3-onnx), 96.2% test accuracy) that understands 16 daily voice commands — calls, alarm, timer, weather, apps.
 
-Made by Mohd Danish. Part of the [voice-command-ai](GITHUB_REPO_URL_HERE) project · Flutter package: [flutter_voice_intent v0.2.0](https://pub.dev/packages/flutter_voice_intent).
+Made by Mohd Danish. Part of the [voice-command-ai](https://github.com/mohddanish305/voice_command_ai) project · Flutter package: [flutter_voice_intent v0.2.0](https://pub.dev/packages/flutter_voice_intent).
 
 ## 📊 Benchmark
 
@@ -77,17 +77,16 @@ See the [Flutter package](https://pub.dev/packages/flutter_voice_intent) for the
 
 ## 📁 Files in this repo
 
-> ⏳ The 7 model files below are **not in this repo yet** — they are in the Kaggle Version 5 Output and will be uploaded here. Only this card and the benchmark chart are live right now.
+All 6 model files are live in this repo (79.5 MB total, fp16). There is no `preprocessor_config.json` — the Kaggle training output never produced one, and `processor_config.json` covers the processor config for Whisper.
 
 | File | Size | Note |
 | --- | --- | --- |
-| `model.safetensors` | 75.54 MB | Fine-tuned weights (fp16) — ⏳ pending |
-| `tokenizer.json` | 3.93 MB | ⏳ pending |
-| `config.json` | | Whisper-tiny config — ⏳ pending |
-| `generation_config.json` | | ⏳ pending |
-| `preprocessor_config.json` | | ⏳ pending |
-| `processor_config.json` | | ⏳ pending |
-| `tokenizer_config.json` | | ⏳ pending |
+| `model.safetensors` | 75.54 MB | Fine-tuned weights (fp16) |
+| `tokenizer.json` | 3.93 MB | Tokenizer |
+| `config.json` | 2.21 KB | Whisper-tiny config |
+| `generation_config.json` | 4.46 KB | Generation config |
+| `processor_config.json` | 409 B | Processor config |
+| `tokenizer_config.json` | 2.11 KB | Tokenizer config |
 | `benchmark_xora_whisper.png` | | Benchmark chart |
 | `README.md` | | This model card |
 

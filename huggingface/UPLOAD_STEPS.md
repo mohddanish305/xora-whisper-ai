@@ -50,7 +50,7 @@ Repo pehli baar upload karte time HF use khud bana leta hai (public, MIT license
 ## Files kahan se aayengi
 
 - **Tiny Intent ONNX** (`intent_model_int8.onnx`, 1.10 MB): Google Drive `MyDrive/voice_command_ai/model_v3/` — Drive yahan connected nahi hai, isliye file ko Drive se download karke `huggingface/tiny-intent/` mein rakhna hai.
-- **Xora safetensors** (7 files, 79.5 MB): Kaggle notebook Version 5 Output (`model_whisper_tiny/whisper-tiny-hindi-final/`) — wahan se download karke `huggingface/model/` mein rakhna hai. `config.json` bhi usi folder se aayega (yahan ka purana TinyCNN `config.json` hata diya gaya hai).
+- **Xora safetensors** (6 files, 79.5 MB — DONE 2026-11-28, live on HF): Kaggle notebook Version 5 Output (`model_whisper_tiny/whisper-tiny-hindi-final/`). There is no `preprocessor_config.json` in the output — only 6 files exist.
 - **Benchmark chart**: `docs/benchmark_xora_whisper.png` — `huggingface/model/` mein copy ho chuka hai.
 
 ## Baad me update kaise karein
