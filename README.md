@@ -140,7 +140,7 @@ print(understand("mujhe ek joke sunao"))  # -> unknown, use the cloud fallback
 ## 🗂️ Repo structure
 
 ```
-voice_command_ai/
+xora-whisper-ai/
 ├── README.md                  # this file
 ├── LICENSE                    # MIT, © 2026 Mohd Danish
 ├── data/
