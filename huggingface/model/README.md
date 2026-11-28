@@ -77,15 +77,17 @@ See the [Flutter package](https://pub.dev/packages/flutter_voice_intent) for the
 
 ## 📁 Files in this repo
 
+> ⏳ The 7 model files below are **not in this repo yet** — they are in the Kaggle Version 5 Output and will be uploaded here. Only this card and the benchmark chart are live right now.
+
 | File | Size | Note |
 | --- | --- | --- |
-| `model.safetensors` | 75.54 MB | Fine-tuned weights (fp16) |
-| `tokenizer.json` | 3.93 MB | |
-| `config.json` | | Whisper-tiny config |
-| `generation_config.json` | | |
-| `preprocessor_config.json` | | |
-| `processor_config.json` | | |
-| `tokenizer_config.json` | | |
+| `model.safetensors` | 75.54 MB | Fine-tuned weights (fp16) — ⏳ pending |
+| `tokenizer.json` | 3.93 MB | ⏳ pending |
+| `config.json` | | Whisper-tiny config — ⏳ pending |
+| `generation_config.json` | | ⏳ pending |
+| `preprocessor_config.json` | | ⏳ pending |
+| `processor_config.json` | | ⏳ pending |
+| `tokenizer_config.json` | | ⏳ pending |
 | `benchmark_xora_whisper.png` | | Benchmark chart |
 | `README.md` | | This model card |
 
