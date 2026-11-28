@@ -6,24 +6,24 @@
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Xora%20Whisper%20AI-yellow.svg)](https://huggingface.co/mohddanish305/xora-whisper-ai)
 
-**Apna khud ka offline voice assistant — sunna, samajhna, bolna. Sab kuch phone par, bina internet ke.**
+**Your own offline voice assistant — listen, understand, speak. Everything on the phone, no internet needed.**
 
-> 🎤 *"Kal subah 6 baje alarm laga do"* → alarm lag gaya. *"Mummy ko call karo"* → call. *"Mausam kaisa hai?"* → jawab, awaaz mein.
+> 🎤 *"Kal subah 6 baje alarm laga do"* → alarm set. *"Mummy ko call karo"* → calling. *"Mausam kaisa hai?"* → answered, out loud.
 
-Hindi (Devanagari), Hinglish (Roman) aur English — teeno chalte hain.
+Works in Hindi (Devanagari), Hinglish (Roman script) and English.
 
 ---
 
-## 🧩 Kaise kaam karta hai
+## 🧩 How it works
 
-| Step | Kya | Model | Result |
+| Step | What | Model | Result |
 | --- | --- | --- | --- |
-| **1. Sunna** 👂 | Awaaz → text | **Xora Whisper AI** (fine-tuned Whisper-tiny, Hindi) | WER **68.1%** (base tiny: 261.7%) |
-| **2. Samajhna** 🧠 | Text → intent + slots | **Tiny Intent v3** (CNN, ONNX int8) | **96.2%** test accuracy |
-| **3. Karna** ⚡ | Alarm, timer, call, app kholo | App code (regex slots) | On-device |
-| **4. Bolna** 🔊 | Jawab, awaaz mein | Male/female Indian-accent TTS | On-device |
+| **1. Listen** 👂 | Speech → text | **Xora Whisper AI** (fine-tuned Whisper-tiny, Hindi) | WER **68.1%** (base tiny: 261.7%) |
+| **2. Understand** 🧠 | Text → intent + slots | **Tiny Intent v3** (CNN, ONNX int8) | **96.2%** test accuracy |
+| **3. Act** ⚡ | Alarm, timer, call, open app | App code (regex slots) | On-device |
+| **4. Speak** 🔊 | Spoken reply | Male/female Indian-accent TTS | On-device |
 
-**Fallback rule:** confidence < 0.70 ho ya intent `unknown` ho, to koi device action nahi — cloud AI (Gemini/Groq) ko bhejo.
+**Fallback rule:** if confidence is below 0.70 or the intent is `unknown`, no device action runs — send it to a cloud AI (Gemini/Groq) instead.
 
 ---
 
@@ -40,9 +40,9 @@ Hindi (Devanagari), Hinglish (Roman) aur English — teeno chalte hain.
 | Avg latency | 1.09 s/sample | **0.77 s/sample** | 29% faster |
 | Model size (fp16 + tokenizer) | ~75 MB | **79.5 MB** | Under the 100 MB limit ✅ |
 
-> ⚠️ **Honest caveat:** 68.1% WER, fine-tuned Whisper-small ke 31.1% se abhi bhi bahut peeche hai — lekin wo 926 MB ka hai aur 100 MB ki limit mein nahi aata. Yehi under-100 MB trade-off hai. Chhote voice commands par real-world accuracy FLEURS read-speech se behtar hoti hai.
+> ⚠️ **Honest caveat:** 68.1% WER is still far behind the fine-tuned Whisper-small's 31.1% — but that model is 926 MB and does not fit the 100 MB limit. That is the under-100 MB trade-off. On short voice commands, real-world accuracy is better than on FLEURS read speech.
 
-### Tiny Intent v3 — samajhne wala model
+### Tiny Intent v3 — the understanding model
 
 | | |
 | --- | --- |
@@ -52,18 +52,18 @@ Hindi (Devanagari), Hinglish (Roman) aur English — teeno chalte hain.
 | Weak intents fixed | get_date F1 0.958, reject_call 0.921, end_call 0.912, mute_call 1.000, hold_call 1.000 |
 | Training | Colab CPU, 20 epochs, ~208 s |
 
-### End-to-end (poora pipeline) — abhi pending
+### End-to-end (full pipeline) — still pending
 
 | Test | Score | Note |
 | --- | --- | --- |
-| 60 spoken Hindi commands (v2 + Whisper-small) | **24/60 (40%)** | Alarm (English numbers), date→time, end/mute/hold→answer_call galtiyan |
-| 60-command re-test (v3 + Xora) | ⏳ pending | Notebook ready: `training/test_e2e_tiny_v3.ipynb` — pehle Xora model ko Kaggle se Drive mein lana hai |
+| 60 spoken Hindi commands (v2 + Whisper-small) | **24/60 (40%)** | Mistakes on alarms with English numbers, dates heard as time, end/mute/hold heard as answer_call |
+| 60-command re-test (v3 + Xora) | ⏳ pending | Notebook ready: `training/test_e2e_tiny_v3.ipynb` — first move the Xora model from Kaggle to Drive |
 
 ---
 
 ## 🚀 Quickstart
 
-### Flutter app mein (2 minute)
+### In a Flutter app (2 minutes)
 
 ```yaml
 # pubspec.yaml
@@ -85,25 +85,25 @@ final assistant = VoiceAssistant(
 final exchange = await assistant.listenAndHandle();
 // Type box:
 final exchange2 = await assistant.handleText('kal subah 6 baje alarm laga do');
-// Document photo padhke sunao:
+// Read a document photo aloud:
 final text = await assistant.readDocumentAloud(imagePath);
-// Photo describe karo (Hindi mein):
+// Describe a photo (in Hindi):
 final desc = await assistant.describeImageAloud(imagePath);
 ```
 
 📦 Package: [pub.dev/packages/flutter_voice_intent](https://pub.dev/packages/flutter_voice_intent) · Example app: [`packages/flutter_voice_intent/example/`](packages/flutter_voice_intent/example/)
 
-> **Note:** `intent_model_int8.onnx` (1.10 MB) package mein bundled **nahi** hai — Drive (`MyDrive/voice_command_ai/model_v3/`) se copy karke `assets/` mein daalo. `TinyIntentClassifier.loadFromAssets()` missing file par saaf error batata hai.
+> **Note:** `intent_model_int8.onnx` (1.10 MB) is **not** bundled in the package — copy it from Drive (`MyDrive/voice_command_ai/model_v3/`) into `assets/`. `TinyIntentClassifier.loadFromAssets()` gives a clear error if the file is missing.
 
-### Python mein ONNX model
+### ONNX model in Python
 
 ```python
 import json, re
 import numpy as np
 import onnxruntime as ort
 
-# Tokenizer — training notebook se exact match hona chahiye.
-# Lowercase, Devanagari + [a-z0-9] rakho, max_len 32, <pad>=0, <unk>=1.
+# Tokenizer — must match the training notebook exactly.
+# Lowercase, keep Devanagari + [a-z0-9], max_len 32, <pad>=0, <unk>=1.
 vocab = json.load(open("packages/flutter_voice_intent/assets/vocab.json", encoding="utf-8"))
 labels = json.load(open("packages/flutter_voice_intent/assets/labels.json", encoding="utf-8"))
 
@@ -122,15 +122,15 @@ def understand(text):
     return {"intent": labels[str(i)], "confidence": float(probs[i])}
 
 print(understand("kal subah 6 baje alarm laga do"))
-print(understand("mujhe ek joke sunao"))  # -> unknown, cloud fallback use karo
+print(understand("mujhe ek joke sunao"))  # -> unknown, use the cloud fallback
 ```
 
-### Khud train karo (free, Colab / Kaggle)
+### Train it yourself (free, Colab / Kaggle)
 
-| Notebook | Kya karta hai |
+| Notebook | What it does |
 | --- | --- |
-| `training/train_tiny_intent_v3.ipynb` | Tiny Intent v3 train karta hai (CPU, ~4 min) |
-| `training/train_whisper_tiny_kaggle.ipynb` | Xora Whisper AI fine-tune karta hai (Kaggle T4 x2, ~40 min) |
+| `training/train_tiny_intent_v3.ipynb` | Trains Tiny Intent v3 (CPU, ~4 min) |
+| `training/train_whisper_tiny_kaggle.ipynb` | Fine-tunes Xora Whisper AI (Kaggle T4 x2, ~40 min) |
 | `training/benchmark_xora_whisper.ipynb` | Full 418-sample benchmark, no retraining |
 | `training/test_e2e_tiny_v3.ipynb` | 60-command end-to-end test (Xora + Tiny Intent v3) |
 | `training/convert_xora_to_onnx.ipynb` | Xora safetensors → ONNX (sherpa-onnx, on-device) |
@@ -141,7 +141,7 @@ print(understand("mujhe ek joke sunao"))  # -> unknown, cloud fallback use karo
 
 ```
 voice_command_ai/
-├── README.md                  # ye file
+├── README.md                  # this file
 ├── LICENSE                    # MIT, © 2026 Danish Sheikh
 ├── data/
 │   ├── train_v3.csv           # 2,629 rows (train, v3 — latest)
@@ -149,7 +149,7 @@ voice_command_ai/
 │   ├── train.csv / val.csv / test.csv / full.csv   # v1 (2,594 rows)
 │   ├── noisy_test_v3.csv      # 57 noisy Whisper transcripts
 │   └── intents.json           # 16 intents
-├── training/                  # Colab / Kaggle notebooks (upar table dekho)
+├── training/                  # Colab / Kaggle notebooks (see the table above)
 ├── docs/
 │   └── benchmark_xora_whisper.png   # benchmark chart
 ├── packages/
@@ -161,9 +161,9 @@ voice_command_ai/
 │   └── UPLOAD_STEPS.md
 ├── github/
 │   └── PUSH_STEPS.md
-├── chat_replies.py            # chhoti baat-cheet ke Hinglish replies
+├── chat_replies.py            # small-talk replies in Hinglish
 ├── image_reader.py            # OCR + image describe (Tesseract + BLIP)
-├── test_model.py              # Tiny Intent ko PC par test karo
+├── test_model.py              # test Tiny Intent on a PC
 └── generate_dataset.py / generate_v2_additions.py / generate_v3_additions.py
 ```
 
@@ -175,28 +175,28 @@ voice_command_ai/
 | ⏰ Clock | set_alarm (time, day), cancel_alarm, set_timer (duration), start_stopwatch, stop_stopwatch |
 | ℹ️ Info | get_time, get_date, get_weather (city) |
 | 📱 Apps | open_app (app_name) |
-| ❓ Fallback | unknown (kuch aur — cloud AI ko bhejo) |
+| ❓ Fallback | unknown (anything else — send to cloud AI) |
 
 Languages: Hindi Devanagari, Hinglish Roman, English. Example: `कॉल उठा लो` / `call utha lo yaar` / `pick up the call`.
 
 ## 📦 Dataset
 
 - **v3:** 2,629 train rows + 228 val + 476 test. Train/test overlap: **0**. Duplicates: **0**.
-- Test set mein 230 handwritten sentences hain jo train mein kabhi nahi aaye — isliye score honest hai.
-- Templates (random names, times, cities, apps) + handwritten sentences + Whisper ki noisy transcripts.
-- Regenerate: `python3 generate_dataset.py` (v1) · v3 ke liye `generate_v3_additions.py` dekho.
+- The test set holds 230 handwritten sentences that never appear in training — that is why the score is honest.
+- Templates (random names, times, cities, apps) + handwritten sentences + noisy Whisper transcripts.
+- Regenerate: `python3 generate_dataset.py` (v1) · for v3 see `generate_v3_additions.py`.
 - Hugging Face dataset: `mohddanish305/voice-command-intents-hindi-hinglish-english`
 
-## 📏 Size rule — 100 MB se neeche
+## 📏 Size rule — under 100 MB
 
-Poora model **100 MB ke andar** hona chahiye (user ka rule). Tiny Intent v3: 1.10 MB. Xora Whisper AI: 79.5 MB. Dono milke ~81 MB — limit ke andar ✅. Whisper-small (926 MB) isliye bundle nahi hota.
+The whole model must stay **under 100 MB** (the user's rule). Tiny Intent v3: 1.10 MB. Xora Whisper AI: 79.5 MB. Together ~81 MB — inside the limit ✅. Whisper-small (926 MB) is not bundled for this reason.
 
 ## 🔗 Links
 
 | | |
 | --- | --- |
 | 📦 Flutter package | [pub.dev/packages/flutter_voice_intent](https://pub.dev/packages/flutter_voice_intent) |
-| 🤗 Xora Whisper AI (HF) | `mohddanish305/xora-whisper-ai` (upload pending — model abhi Kaggle Output mein hai) |
+| 🤗 Xora Whisper AI (HF) | `mohddanish305/xora-whisper-ai` (upload pending — model is still in Kaggle Output) |
 | 🤗 Xora ONNX (HF) | `mohddanish305/xora-whisper-ai-onnx` (conversion pending) |
 | 🤗 Dataset (HF) | `mohddanish305/voice-command-intents-hindi-hinglish-english` |
 | 💬 Voice Assistant demo | Web demo (Space: `voice-assistant`) — mic button, Hindi/Hinglish/English |
