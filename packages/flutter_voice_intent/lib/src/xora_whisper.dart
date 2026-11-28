@@ -30,12 +30,12 @@ class XoraModel {
   /// Hugging Face repo id for the fine-tuned model (upload first —
   /// see `ModelDownloader.downloadXora`). Until it exists, the
   /// Hugging Face Inference API path uses the base model instead.
-  static const String hfRepoId = 'danishappdev/xora-whisper-ai';
+  static const String hfRepoId = 'mohddanish305/xora-whisper-ai';
 
   /// Hugging Face repo id for the sherpa-onnx ONNX export
   /// (encoder/decoder + tokens.txt). Produced by the conversion
   /// notebook `training/convert_xora_to_onnx.ipynb`.
-  static const String hfOnnxRepoId = 'danishappdev/xora-whisper-ai-onnx';
+  static const String hfOnnxRepoId = 'mohddanish305/xora-whisper-ai-onnx';
 
   /// Base URL for the safetensors model files on Hugging Face.
   static const String hfBaseUrl =
@@ -98,7 +98,7 @@ class XoraModel {
 /// The ONNX files do NOT exist yet — run the conversion notebook
 /// `training/convert_xora_to_onnx.ipynb` (Colab/Kaggle) on the
 /// fine-tuned safetensors model first, then upload the 3 files to
-/// Hugging Face (`danishappdev/xora-whisper-ai-onnx`) so
+/// Hugging Face (`mohddanish305/xora-whisper-ai-onnx`) so
 /// [ModelDownloader.downloadXoraOnnx] can fetch them. Until then,
 /// use [WhisperTranscriber] (Hugging Face Inference API) or the
 /// phone's built-in speech recognition as the listening path.

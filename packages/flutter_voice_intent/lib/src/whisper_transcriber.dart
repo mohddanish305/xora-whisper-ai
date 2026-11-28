@@ -17,7 +17,7 @@ import 'package:speech_to_text/speech_to_text.dart';
 /// 2. [WhisperTranscriber] — sends 16 kHz mono WAV audio to the
 ///    fine-tuned model via the Hugging Face Inference API (the model
 ///    runs server-side). Set [modelId] to the uploaded repo id, e.g.
-///    `danishappdev/xora-whisper-ai`. Falls back to base
+///    `mohddanish305/xora-whisper-ai`. Falls back to base
 ///    `openai/whisper-small` when the fine-tuned repo is not set yet.
 ///    Needs internet; no HF token is needed for a public model, but a
 ///    token is accepted for higher rate limits.
@@ -36,7 +36,7 @@ class WhisperTranscriber implements Transcriber {
   WhisperTranscriber({this.modelId = 'openai/whisper-small', this.hfToken});
 
   /// Hugging Face repo id. Default is the base model; change to the
-  /// fine-tuned repo (`danishappdev/xora-whisper-ai`) once uploaded.
+  /// fine-tuned repo (`mohddanish305/xora-whisper-ai`) once uploaded.
   final String modelId;
 
   /// Optional Hugging Face token (higher rate limits). Never hard-code

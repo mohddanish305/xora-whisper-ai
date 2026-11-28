@@ -18,7 +18,7 @@ base_model: openai/whisper-tiny
 
 # 🎙️ Xora Whisper AI — fine-tuned Whisper-tiny for Hindi voice commands
 
-**Xora Whisper AI** is `openai/whisper-tiny` fine-tuned on Hindi speech (FLEURS `hi_in`), built for an offline, on-device voice-command assistant on phones. It listens in Hindi / Hinglish / English and feeds a tiny intent classifier ([Tiny Intent v3](https://huggingface.co/HF_USERNAME_HERE/tiny-intent-v3-onnx), 96.2% test accuracy) that understands 16 daily voice commands — calls, alarm, timer, weather, apps.
+**Xora Whisper AI** is `openai/whisper-tiny` fine-tuned on Hindi speech (FLEURS `hi_in`), built for an offline, on-device voice-command assistant on phones. It listens in Hindi / Hinglish / English and feeds a tiny intent classifier ([Tiny Intent v3](https://huggingface.co/mohddanish305/tiny-intent-v3-onnx), 96.2% test accuracy) that understands 16 daily voice commands — calls, alarm, timer, weather, apps.
 
 Made by Danish Sheikh. Part of the [voice-command-ai](GITHUB_REPO_URL_HERE) project · Flutter package: [flutter_voice_intent v0.2.0](https://pub.dev/packages/flutter_voice_intent).
 
@@ -46,14 +46,14 @@ from transformers import pipeline
 
 asr = pipeline(
     "automatic-speech-recognition",
-    model="HF_USERNAME_HERE/xora-whisper-ai",
+    model="mohddanish305/xora-whisper-ai",
 )
 print(asr("audio.wav", generate_kwargs={"language": "hi", "task": "transcribe"}))
 ```
 
 ### On-device in Flutter (sherpa-onnx, offline)
 
-Convert first with the notebook in the GitHub repo (`training/convert_xora_to_onnx.ipynb`) — it produces `encoder.int8.onnx`, `decoder.int8.onnx`, `tokens.txt`. Upload those to `HF_USERNAME_HERE/xora-whisper-ai-onnx`, then:
+Convert first with the notebook in the GitHub repo (`training/convert_xora_to_onnx.ipynb`) — it produces `encoder.int8.onnx`, `decoder.int8.onnx`, `tokens.txt`. Upload those to `mohddanish305/xora-whisper-ai-onnx`, then:
 
 ```dart
 final dir = await ModelDownloader().downloadXoraOnnx();

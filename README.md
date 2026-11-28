@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Flutter](https://img.shields.io/badge/Flutter-3.50-blue.svg)](https://flutter.dev)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org)
-[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Xora%20Whisper%20AI-yellow.svg)](https://huggingface.co/HF_USERNAME_HERE/xora-whisper-ai)
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Xora%20Whisper%20AI-yellow.svg)](https://huggingface.co/mohddanish305/xora-whisper-ai)
 
 **Apna khud ka offline voice assistant — sunna, samajhna, bolna. Sab kuch phone par, bina internet ke.**
 
@@ -185,7 +185,7 @@ Languages: Hindi Devanagari, Hinglish Roman, English. Example: `कॉल उठ
 - Test set mein 230 handwritten sentences hain jo train mein kabhi nahi aaye — isliye score honest hai.
 - Templates (random names, times, cities, apps) + handwritten sentences + Whisper ki noisy transcripts.
 - Regenerate: `python3 generate_dataset.py` (v1) · v3 ke liye `generate_v3_additions.py` dekho.
-- Hugging Face dataset: `HF_USERNAME_HERE/voice-command-intents-hindi-hinglish-english`
+- Hugging Face dataset: `mohddanish305/voice-command-intents-hindi-hinglish-english`
 
 ## 📏 Size rule — 100 MB se neeche
 
@@ -196,9 +196,9 @@ Poora model **100 MB ke andar** hona chahiye (user ka rule). Tiny Intent v3: 1.1
 | | |
 | --- | --- |
 | 📦 Flutter package | [pub.dev/packages/flutter_voice_intent](https://pub.dev/packages/flutter_voice_intent) |
-| 🤗 Xora Whisper AI (HF) | `HF_USERNAME_HERE/xora-whisper-ai` (upload pending — model abhi Kaggle Output mein hai) |
-| 🤗 Xora ONNX (HF) | `HF_USERNAME_HERE/xora-whisper-ai-onnx` (conversion pending) |
-| 🤗 Dataset (HF) | `HF_USERNAME_HERE/voice-command-intents-hindi-hinglish-english` |
+| 🤗 Xora Whisper AI (HF) | `mohddanish305/xora-whisper-ai` (upload pending — model abhi Kaggle Output mein hai) |
+| 🤗 Xora ONNX (HF) | `mohddanish305/xora-whisper-ai-onnx` (conversion pending) |
+| 🤗 Dataset (HF) | `mohddanish305/voice-command-intents-hindi-hinglish-english` |
 | 💬 Voice Assistant demo | Web demo (Space: `voice-assistant`) — mic button, Hindi/Hinglish/English |
 
 ## 📝 License

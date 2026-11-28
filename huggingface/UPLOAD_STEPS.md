@@ -1,82 +1,58 @@
 # Hugging Face pe upload kaise karein — UPLOAD_STEPS.md
 
-Two repos banao: ek Model repo, ek Dataset repo. Dono public,
-dono free.
+Three repos: **2 model repos + 1 dataset repo**. Sab public, sab free.
 
-## Pehle: model files ready karo
+## Repos (username: `mohddanish305` — asli username se replace karo)
 
-`huggingface/model/` folder me ye 3 files honi chahiye
-(see `COPY_MODEL_FILES_HERE.txt`):
-- `intent_model_int8.onnx` (1.03 MB)
-- `vocab.json`
-- `labels.json`
+| Repo | Folder (is project mein) | Status |
+| --- | --- | --- |
+| `mohddanish305/xora-whisper-ai` | `huggingface/model/` | ⏳ Model files abhi Kaggle Output mein hain — pehle Drive mein lao |
+| `mohddanish305/tiny-intent-v3-onnx` | `huggingface/tiny-intent/` | ⏳ `intent_model_int8.onnx` abhi Drive (`model_v3/`) mein hai |
+| `mohddanish305/voice-command-intents-hindi-hinglish-english` | `huggingface/dataset/` | ✅ Ready — CSVs + card yahin hain |
 
-`README.md` (model card) aur `config.json` pehle se is folder me hain.
-Upload karne se pehle, `README.md` me `GITHUB_REPO_URL_HERE` ki
-jagah apne GitHub repo ka asli link daal do.
+## Pehle: token banao
 
-Dataset ke liye: `huggingface/dataset/` me `README.md` (dataset card)
-hai. Uske saath `train.csv`, `val.csv`, `test.csv`, `full.csv`
-upload karne hain — ye files `data/` folder me hain, unhe yahan
-copy karo (ya upload karte time `data/` se select karo).
+1. huggingface.co pe login karo → Settings → Access Tokens → `New token`.
+2. Type: **Write**. Naam: `voice-command-ai-upload`.
+3. Token copy karo — ye `huggingface-cli login` mein paste hoga (ya `HF_TOKEN` env var).
 
-## Option A — Website se upload (sabse easy)
-
-### Model repo
-
-1. huggingface.co pe jao, login karo.
-2. Top right profile > `New Model`.
-3. Model name: `tiny-intent-onnx`
-   (agar ye naam liya hua ho, to apna username + `-v1` jod do,
-   jaise `tiny-intent-onnx-v1`).
-4. License: MIT. Visibility: Public.
-5. `Create model` dabao.
-6. `Files and versions` tab > `Add file` > `Upload files`.
-7. Upload karo: `README.md`, `config.json`,
-   `intent_model_int8.onnx`, `vocab.json`, `labels.json`.
-8. Commit message likho, jaise `v1: Tiny CNN, test 88.4%`, aur
-   `Commit changes` dabao.
-9. Model ka URL copy karo — ye `HF_MODEL_URL_HERE` ki jagah
-   GitHub README me daalna hai.
-
-### Dataset repo
-
-1. Profile > `New Dataset`.
-2. Dataset name: `voice-command-intents-hindi-hinglish-english`
-3. License: MIT. Visibility: Public.
-4. `Create dataset` dabao.
-5. `Files and versions` > `Add file` > `Upload files`.
-6. Upload karo: `README.md`, `train.csv`, `val.csv`,
-   `test.csv`, `full.csv`.
-7. Commit karo.
-
-## Option B — huggingface_hub CLI se (fast, baar-baar ke liye)
+## Upload — CLI se (fast)
 
 ```bash
 pip install huggingface_hub
 huggingface-cli login
-# Token maangega — Hugging Face site pe Settings > Access Tokens
-# se ek token banao (write permission wala), wahan paste karo.
+# Token paste karo (write permission wala).
 
-# Model upload
-huggingface-cli upload <tumhara-username>/tiny-intent-onnx \
+# Dataset (ready — abhi kar sakte ho)
+huggingface-cli upload mohddanish305/voice-command-intents-hindi-hinglish-english \
+  huggingface/dataset/ . --repo-type dataset
+
+# Tiny Intent v3 (jab intent_model_int8.onnx Drive se aa jaye,
+# use huggingface/tiny-intent/ mein copy karo, phir:)
+huggingface-cli upload mohddanish305/tiny-intent-v3-onnx \
+  huggingface/tiny-intent/ .
+
+# Xora Whisper AI (jab 7 safetensors files Kaggle se aa jayein,
+# use huggingface/model/ mein copy karo, phir:)
+huggingface-cli upload mohddanish305/xora-whisper-ai \
   huggingface/model/ .
-
-# Dataset upload
-huggingface-cli upload <tumhara-username>/voice-command-intents-hindi-hinglish-english \
-  huggingface/dataset/ train.csv val.csv test.csv full.csv \
-  --repo-type dataset
 ```
 
-`<tumhara-username>` ki jagah apna Hugging Face username likho.
-CLI se upload karne se pehle dataset CSVs ko
-`huggingface/dataset/` me copy kar lena.
+Repo pehli baar upload karte time HF use khud bana leta hai (public, MIT license — card ke frontmatter se).
 
-## Baad me update kaise karein (v2 model)
+## Upload — Website se (agar CLI na chale)
 
-Jab v2 model train ho jaye:
-1. Nayi `intent_model_int8.onnx`, `vocab.json`, `labels.json`
-   se purani files replace karo.
-2. `README.md` aur `config.json` me accuracy update karo
-   (v1: 88.4% — v2 ka number likhna, guess mat karna).
-3. Dobara upload karo, commit message me `v2` likho.
+1. huggingface.co → profile → `New Model` / `New Dataset`.
+2. Naam upar wali table se lo. License: MIT. Visibility: Public.
+3. `Files and versions` tab → `Add file` → `Upload files` → folder ki files upload karo.
+4. Commit message, jaise `v0.2.0: Xora Whisper AI + Tiny Intent v3`.
+
+## Files kahan se aayengi
+
+- **Tiny Intent ONNX** (`intent_model_int8.onnx`, 1.10 MB): Google Drive `MyDrive/voice_command_ai/model_v3/` — Drive yahan connected nahi hai, isliye file ko Drive se download karke `huggingface/tiny-intent/` mein rakhna hai.
+- **Xora safetensors** (7 files, 79.5 MB): Kaggle notebook Version 5 Output (`model_whisper_tiny/whisper-tiny-hindi-final/`) — wahan se download karke `huggingface/model/` mein rakhna hai. `config.json` bhi usi folder se aayega (yahan ka purana TinyCNN `config.json` hata diya gaya hai).
+- **Benchmark chart**: `docs/benchmark_xora_whisper.png` — `huggingface/model/` mein copy ho chuka hai.
+
+## Baad me update kaise karein
+
+- Nayi files se purani replace karo, README mein numbers update karo (guess mat karo — measured numbers likho), dobara upload karo, commit message mein version likho.

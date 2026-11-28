@@ -15,14 +15,14 @@ import 'xora_whisper.dart';
 /// package, and they change when the model is retrained):
 /// - **Xora Whisper AI** (fine-tuned Whisper-tiny Hindi, **79.5 MB**
 ///   fp16) — the 7 safetensors files from Hugging Face
-///   (`danishappdev/xora-whisper-ai`). Set [xoraModelUrl] to the repo
+///   (`mohddanish305/xora-whisper-ai`). Set [xoraModelUrl] to the repo
 ///   URL once the folder is uploaded (see the top-level
 ///   `packages/README.md`).
 /// - **Xora ONNX export** (`encoder.int8.onnx`, `decoder.int8.onnx`,
 ///   `tokens.txt`) — the sherpa-onnx files that
 ///   [XoraWhisperTranscriber] runs on-device. Produced by the
 ///   conversion notebook `training/convert_xora_to_onnx.ipynb`, then
-///   uploaded to Hugging Face (`danishappdev/xora-whisper-ai-onnx`).
+///   uploaded to Hugging Face (`mohddanish305/xora-whisper-ai-onnx`).
 ///   Set [xoraOnnxUrl] to that repo URL.
 /// - Xenova BLIP captioning ONNX (quantised encoder + decoder),
 ///   ~100-200 MB, cached for future on-device image description. The

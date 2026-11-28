@@ -18,8 +18,8 @@ Already in this folder:
 - README.md (model card, updated 28 Nov 2026)
 
 Then upload the whole folder to Hugging Face repo:
-  HF_USERNAME_HERE/xora-whisper-ai
-(Replace HF_USERNAME_HERE with the real Hugging Face username.)
+  mohddanish305/xora-whisper-ai
+(Replace mohddanish305 with the real Hugging Face username.)
 
 DO NOT upload the 926 MB fine-tuned Whisper-small model here —
 it lives in Drive (MyDrive/voice_command_ai/model_whisper_finetuned/)

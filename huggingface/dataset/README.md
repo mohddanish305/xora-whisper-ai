@@ -9,7 +9,7 @@ license: mit
 
 # 🗣️ voice-command-intents-hindi-hinglish-english
 
-Daily voice-command sentences in Hindi (Devanagari), Hinglish (Roman script) and English, labelled with 1 of 16 intents. Built for training a tiny on-device intent classifier ([Tiny Intent v3](https://huggingface.co/HF_USERNAME_HERE/tiny-intent-v3-onnx) — 1.14M params, ONNX int8 1.10 MB, **96.2% test accuracy**).
+Daily voice-command sentences in Hindi (Devanagari), Hinglish (Roman script) and English, labelled with 1 of 16 intents. Built for training a tiny on-device intent classifier ([Tiny Intent v3](https://huggingface.co/mohddanish305/tiny-intent-v3-onnx) — 1.14M params, ONNX int8 1.10 MB, **96.2% test accuracy**).
 
 Model trained on this data: Tiny Intent v3 · Code & notebooks: [voice-command-ai on GitHub](GITHUB_REPO_URL_HERE) · Flutter package: [flutter_voice_intent v0.2.0](https://pub.dev/packages/flutter_voice_intent).
 

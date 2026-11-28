@@ -44,8 +44,8 @@ history list with intent tags).
 | Tiny Intent `vocab.json` | 9,530 bytes (v3, 608 words) | ✅ bundled in the Flutter package | Rebuilt 2026-11-28 from `data/train_v3.csv` with the notebook's exact algorithm; byte size exactly matches the Drive `model_v3/` copy. React package still ships the v2 vocab (476 words) — update it with the v3 ONNX together. |
 | Tiny Intent `labels.json` | 308 bytes | ✅ bundled in both packages | From `data/intents.json`; byte size exactly matches the Drive copy |
 | Tiny Intent `intent_model_int8.onnx` | ~1,100,000 bytes (1.10 MB, v3) | ❌ **copy it yourself** | Drive `MyDrive/voice_command_ai/model_v3/` → Flutter `assets/` / React `public/models/` (see each package's assets README) |
-| Xora Whisper AI | 79.5 MB fp16 (7 files) | ❌ download on first run | Kaggle Output `model_whisper_tiny/whisper-tiny-hindi-final/` → upload to Hugging Face (`danishappdev/xora-whisper-ai`), then `ModelDownloader.downloadXora()` fetches it. Fallback: base `openai/whisper-small` via HF API |
-| Xora sherpa-onnx export | `encoder.int8.onnx` + `decoder.int8.onnx` + `tokens.txt` | ❌ download on first run | Produced by `training/convert_xora_to_onnx.ipynb` → upload to Hugging Face (`danishappdev/xora-whisper-ai-onnx`), then `ModelDownloader.downloadXoraOnnx()` fetches it for `XoraWhisperTranscriber` |
+| Xora Whisper AI | 79.5 MB fp16 (7 files) | ❌ download on first run | Kaggle Output `model_whisper_tiny/whisper-tiny-hindi-final/` → upload to Hugging Face (`mohddanish305/xora-whisper-ai`), then `ModelDownloader.downloadXora()` fetches it. Fallback: base `openai/whisper-small` via HF API |
+| Xora sherpa-onnx export | `encoder.int8.onnx` + `decoder.int8.onnx` + `tokens.txt` | ❌ download on first run | Produced by `training/convert_xora_to_onnx.ipynb` → upload to Hugging Face (`mohddanish305/xora-whisper-ai-onnx`), then `ModelDownloader.downloadXoraOnnx()` fetches it for `XoraWhisperTranscriber` |
 | BLIP captioning | ~945 MB fp32 (Python) / ~100-200 MB int8 (Xenova ONNX) | ❌ API or download on first run | Flutter: HF Inference API today; Xenova ONNX cached by `ModelDownloader` for future on-device use. React: Xenova BLIP runs in-browser via `@xenova/transformers` (download on first use) |
 | OCR | ~15 MB language data | ❌ on-device engine / CDN | Flutter: Google ML Kit (on-device). React: Tesseract.js (downloads `hin+eng` data on first use) |
 | TTS voices | device voices | ❌ device-provided | `flutter_tts` / `speechSynthesis`, hi-IN / en-IN, male/female choice (pitch fallback when the device has no gendered voice) |
@@ -61,10 +61,10 @@ history list with intent tags).
    (React's `vocab.json` still needs the v3 update — do it together
    with its ONNX copy.)
 2. **Upload Xora Whisper AI to Hugging Face**
-   (`danishappdev/xora-whisper-ai` — the 7 safetensors files, currently
+   (`mohddanish305/xora-whisper-ai` — the 7 safetensors files, currently
    only in the Kaggle Version 5 Output) and run the conversion notebook
    `training/convert_xora_to_onnx.ipynb`, then upload its 3 ONNX files
-   to `danishappdev/xora-whisper-ai-onnx`. Until then both packages use
+   to `mohddanish305/xora-whisper-ai-onnx`. Until then both packages use
    on-device speech recognition (Flutter `speech_to_text`, React Web
    Speech API) as the listening fallback — it works today with no
    download. The old 926 MB Whisper-small model is retired (it never

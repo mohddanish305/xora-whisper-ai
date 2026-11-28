@@ -12,7 +12,7 @@
   `vocab.json` rebuilt from `train_v3.csv` (608 words, 9,530 bytes);
   ONNX now comes from Drive `model_v3/`.
 - `WhisperTranscriber` now points at the Xora Hugging Face repo
-  (`danishappdev/xora-whisper-ai`) once uploaded; the 926 MB
+  (`mohddanish305/xora-whisper-ai`) once uploaded; the 926 MB
   Whisper-small path is removed (it never fit the 100 MB limit).
 - Conversion notebook `training/convert_xora_to_onnx.ipynb` produces
   the sherpa-onnx files from the fine-tuned safetensors model.

@@ -24,7 +24,7 @@ Example:
 
 The model only decides the **intent**. Slots (time, contact name, app name, city, duration) are extracted with simple rules / regex in the app code, not by the model.
 
-Companion models: [Xora Whisper AI](https://huggingface.co/HF_USERNAME_HERE/xora-whisper-ai) (listening, fine-tuned Whisper-tiny Hindi) · Dataset: [voice-command-intents-hindi-hinglish-english](https://huggingface.co/datasets/HF_USERNAME_HERE/voice-command-intents-hindi-hinglish-english) · Code: [voice-command-ai on GitHub](GITHUB_REPO_URL_HERE) · Flutter package: [flutter_voice_intent v0.2.0](https://pub.dev/packages/flutter_voice_intent).
+Companion models: [Xora Whisper AI](https://huggingface.co/mohddanish305/xora-whisper-ai) (listening, fine-tuned Whisper-tiny Hindi) · Dataset: [voice-command-intents-hindi-hinglish-english](https://huggingface.co/datasets/mohddanish305/voice-command-intents-hindi-hinglish-english) · Code: [voice-command-ai on GitHub](GITHUB_REPO_URL_HERE) · Flutter package: [flutter_voice_intent v0.2.0](https://pub.dev/packages/flutter_voice_intent).
 
 ## Intents (16)
 
@@ -119,7 +119,7 @@ Per-intent F1 (clean test): get_date 0.958, reject_call 0.921, end_call 0.912, m
 - 16 intents, Hindi Devanagari, Hinglish Roman, English.
 - Templates (random names, times, cities, apps) + handwritten sentences + noisy Whisper transcripts.
 - **230 handwritten sentences are in test.csv only** — they never appear in training, so the score is honest.
-- Dataset card and files: [voice-command-intents-hindi-hinglish-english](https://huggingface.co/datasets/HF_USERNAME_HERE/voice-command-intents-hindi-hinglish-english).
+- Dataset card and files: [voice-command-intents-hindi-hinglish-english](https://huggingface.co/datasets/mohddanish305/voice-command-intents-hindi-hinglish-english).
 
 ## ⚠️ Limitations
 

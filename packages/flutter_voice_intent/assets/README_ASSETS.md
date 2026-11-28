@@ -28,11 +28,11 @@ Steps:
 
 - Xora Whisper AI — 79.5 MB fp16, Kaggle Output
   `model_whisper_tiny/whisper-tiny-hindi-final/`. Upload to Hugging
-  Face (`danishappdev/xora-whisper-ai`) first, then
+  Face (`mohddanish305/xora-whisper-ai`) first, then
   `ModelDownloader.downloadXora()` fetches it.
 - Xora sherpa-onnx export — `encoder.int8.onnx`, `decoder.int8.onnx`,
   `tokens.txt`. Produced by `training/convert_xora_to_onnx.ipynb`,
-  uploaded to Hugging Face (`danishappdev/xora-whisper-ai-onnx`),
+  uploaded to Hugging Face (`mohddanish305/xora-whisper-ai-onnx`),
   fetched by `ModelDownloader.downloadXoraOnnx()`.
 - Xenova BLIP ONNX (quantised encoder + decoder) — ~100-200 MB, downloaded
   by `ModelDownloader.downloadBlipOnnx()` for future on-device captioning.

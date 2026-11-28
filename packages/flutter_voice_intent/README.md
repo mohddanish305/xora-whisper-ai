@@ -47,7 +47,7 @@ dependencies:
    notebook `training/convert_xora_to_onnx.ipynb` (Colab/Kaggle) on the
    fine-tuned safetensors model — it produces `encoder.int8.onnx`,
    `decoder.int8.onnx` and `tokens.txt`. Upload those 3 files to
-   Hugging Face (`danishappdev/xora-whisper-ai-onnx`), then in your app:
+   Hugging Face (`mohddanish305/xora-whisper-ai-onnx`), then in your app:
    ```dart
    final dir = await ModelDownloader().downloadXoraOnnx();
    final xora = await XoraWhisperTranscriber.create(modelDir: dir.path);
@@ -57,9 +57,9 @@ dependencies:
 4. **Xora Whisper AI — via Hugging Face API (no conversion):** upload
    the 7 safetensors files (`Drive` has them only on Kaggle Output so
    far — `model_whisper_tiny/whisper-tiny-hindi-final/`, 79.5 MB) to
-   Hugging Face (`danishappdev/xora-whisper-ai`), then:
+   Hugging Face (`mohddanish305/xora-whisper-ai`), then:
    ```dart
-   WhisperTranscriber(modelId: 'danishappdev/xora-whisper-ai')
+   WhisperTranscriber(modelId: 'mohddanish305/xora-whisper-ai')
    ```
    Needs internet; the model runs server-side. Until the repo exists,
    the default is the base `openai/whisper-small`.
@@ -86,7 +86,7 @@ final assistant = VoiceAssistant(
   classifier: classifier,
   actions: MyDeviceActions(), // implement DeviceActions in your app
   voice: VoiceChoice(gender: VoiceGender.female, language: 'hi-IN'),
-  whisper: xora, // or WhisperTranscriber(modelId: 'danishappdev/xora-whisper-ai')
+  whisper: xora, // or WhisperTranscriber(modelId: 'mohddanish305/xora-whisper-ai')
 );
 
 // Mic button (on-device speech recognition):
