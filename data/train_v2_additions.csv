@@ -1,0 +1,427 @@
+text,intent
+boss ki call hai utha lo,answer_call
+mummy ki call aa rahi hai uthao,answer_call
+papa ka phone hai receive kar lo,answer_call
+yaar koi call kar raha hai uthao,answer_call
+phone baj raha hai jaldi uthao,answer_call
+call aa gayi hai baat kar lo,answer_call
+unknown number se call hai uthao,answer_call
+delivery wale ki call hai uthao,answer_call
+interview wali call hai receive karo,answer_call
+dost ki call hai utha lo please,answer_call
+call utha ke hello bolo,answer_call
+phone uthao koi zaroori baat hai,answer_call
+arey phone uthao baj raha hai,answer_call
+call receive kar lo abhi,answer_call
+utha lo na phone,answer_call
+phone pe koi hai uthao,answer_call
+incoming call hai answer do,answer_call
+call utha lo baat karni hai,answer_call
+phone uthake baat karo jaldi,answer_call
+kisi ki call hai pick kar lo,answer_call
+फोन उठाओ बॉस की कॉल है,answer_call
+कॉल उठा लो मम्मी की है,answer_call
+फोन बज रहा है जल्दी उठाओ,answer_call
+कॉल रिसीव कर लो,answer_call
+answer the call its your boss,answer_call
+pick up its mom calling,answer_call
+someone is calling answer it,answer_call
+take this call its important,answer_call
+pick up the call now,answer_call
+boss ki call hai par abhi mat uthao kaat do,reject_call
+unknown number hai kaat do,reject_call
+spam call lag rahi hai cut kar do,reject_call
+uski call nahi uthani kaat dena,reject_call
+call aa rahi hai par busy hun kaat do,reject_call
+ye number block wala hai kaat do,reject_call
+call cut kar do baad me baat karunga,reject_call
+nahi uthana hai phone kaat do,reject_call
+is call ko reject kar do,reject_call
+kaat do yaar pareshan kar raha hai,reject_call
+phone kaat do meeting me hun,reject_call
+call decline kar do abhi,reject_call
+kaat do is number ki call,reject_call
+mat uthao kaat do phone,reject_call
+कॉल काट दो मीटिंग में हूँ,reject_call
+फोन काट दो अभी बात नहीं करनी,reject_call
+इस नंबर की कॉल काट दो,reject_call
+reject the call i am busy,reject_call
+cut the call dont answer,reject_call
+decline this call please,reject_call
+dont pick up cut it,reject_call
+reject the incoming call now,reject_call
+cut off this call,reject_call
+ignore and cut the call,reject_call
+kaat do jaldi se,reject_call
+phone kaat dena,reject_call
+call ko kaat ke ignore karo,reject_call
+uski call kaat do,reject_call
+call reject kar dena,reject_call
+spam hai kaat do,reject_call
+baat khatam ho gayi hai phone rakh do,end_call
+call khatam karo ab bye,end_call
+phone rakh do baat ho gayi,end_call
+call band karo kaam ho gaya,end_call
+ab phone rakh do,end_call
+bye bye bol ke call kaat do,end_call
+call disconnect kar do ab,end_call
+baat poori ho gayi rakh do phone,end_call
+phone rakh dena ab,end_call
+rakh do phone bye,end_call
+कॉल खत्म करो बात हो गई,end_call
+फोन रख दो अब,end_call
+hang up the call now,end_call
+end the call bye,end_call
+disconnect now please,end_call
+put the phone down,end_call
+finish the call,end_call
+call khatam kar do,end_call
+phone rakh do jaldi,end_call
+baat ho gayi hai end karo,end_call
+call ko band karo,end_call
+phone rakh do yaar,end_call
+end kar do call ko,end_call
+call band karo ab,end_call
+rakh do yaar phone,end_call
+baat khatam phone rakh do,end_call
+call disconnect karo,end_call
+call pe meri awaz band karo mute karo,mute_call
+mic band kar do koi sun raha hai,mute_call
+mute pe daal do awaz nahi jani chahiye,mute_call
+main kuch bol nahi sakta mute kar do,mute_call
+call mute karo awaz band karo,mute_call
+mic off kar do call pe,mute_call
+mute kar do yaar shor ho raha hai,mute_call
+awaz mute karo call par,mute_call
+mic ko mute pe rakho,mute_call
+माइक बंद कर दो कॉल पर,mute_call
+आवाज़ बंद करो म्यूट करो,mute_call
+mute the call please,mute_call
+put me on mute,mute_call
+silence my mic on call,mute_call
+mute my voice now,mute_call
+mic band karo jaldi,mute_call
+awaz band kar do,mute_call
+mute karo call ko,mute_call
+chup karo mute lagao,mute_call
+call mute pe daal do,mute_call
+mic mute kar do,mute_call
+awaz nahi jani chahiye mute karo,mute_call
+mute pe rakho call ko,mute_call
+mic off karo,mute_call
+mute kar dena call,mute_call
+awaz band kar dena,mute_call
+mute laga do,mute_call
+call par mute karo,mute_call
+call hold pe rakho main do minute me aata hun,hold_call
+ek minute hold karo call ko,hold_call
+ruko call hold pe rakho,hold_call
+hold pe daal do call main busy hun,hold_call
+do minute ke liye hold karo,hold_call
+call hold karo main check kar ke aata hun,hold_call
+hold pe rakh do phone,hold_call
+thoda hold karo call,hold_call
+कॉल होल्ड पर रखो दो मिनट,hold_call
+होल्ड करो कॉल को,hold_call
+hold the call for a minute,hold_call
+wait put me on hold,hold_call
+hold on a moment,hold_call
+call hold pe daal dena,hold_call
+hold karo jaldi,hold_call
+ruko hold pe rakho,hold_call
+call hold kar do,hold_call
+hold pe rakh dena,hold_call
+do minute hold pe rakho,hold_call
+call ko hold karo,hold_call
+hold pe daalo,hold_call
+wait karo hold karo,hold_call
+call hold pe hai rakho,hold_call
+hold kar do yaar,hold_call
+ek minute hold karo,hold_call
+call hold pe rakh do please,hold_call
+hold pe daal do,hold_call
+rahul ko abhi call karo,make_call
+priya ko phone lagao jaldi,make_call
+mom ko call lagao,make_call
+papa se baat karni hai call karo,make_call
+amit ko phone karo,make_call
+sneha ko call lagao,make_call
+rohan ko ring karo,make_call
+neha ko phone milao,make_call
+vikram ko call karo,make_call
+arjun ko call lagao,make_call
+राहुल को कॉल लगाओ,make_call
+मम्मी को फोन करो,make_call
+पापा को कॉल लगाओ,make_call
+call rahul now please,make_call
+dial priya,make_call
+ring mom for me,make_call
+call amit please,make_call
+phone karo rahul ko,make_call
+call lagao priya ko,make_call
+dial karo amit ko,make_call
+rahul se call lagao,make_call
+priya ko phone milao,make_call
+mom ko ring karo,make_call
+call karo neha ko,make_call
+phone lagao vikram ko,make_call
+dial arjun now,make_call
+call karo sneha ko,make_call
+rohan ko phone karo,make_call
+call lagao kavya ko,make_call
+phone milao rahul ko,make_call
+kal subah 6 baje ka alarm laga do,set_alarm
+subah 7 baje uthna hai alarm set karo,set_alarm
+5 baje ka alarm lagao,set_alarm
+kal 8 baje alarm chahiye,set_alarm
+mujhe subah jaldi uthana hai alarm lagao,set_alarm
+7:30 baje ka alarm set karo,set_alarm
+alarm laga do subah ke liye,set_alarm
+kal subah ke liye alarm lagao,set_alarm
+6:30 baje alarm laga dena,set_alarm
+subah uthne ke liye alarm set karo,set_alarm
+कल सुबह 6 बजे अलार्म लगाओ,set_alarm
+सुबह 7 बजे का अलार्म सेट करो,set_alarm
+set an alarm for 6 am tomorrow,set_alarm
+wake me up at 7 tomorrow,set_alarm
+alarm for 5 am please,set_alarm
+alarm laga do 6 baje,set_alarm
+subah ka alarm lagao,set_alarm
+kal ka alarm set karo,set_alarm
+mujhe 8 baje jaga dena alarm laga ke,set_alarm
+alarm set kar do kal subah,set_alarm
+6 baje ka alarm chahiye,set_alarm
+alarm lagao subah 5 baje,set_alarm
+kal 7 baje uthna hai alarm lagao,set_alarm
+alarm laga dena subah,set_alarm
+set karo alarm 6 baje ka,set_alarm
+subah jaldi uthna hai alarm lagao,set_alarm
+alarm chahiye kal subah 6 baje,set_alarm
+wake me at 6 am,set_alarm
+alarm set karo 7 baje,set_alarm
+kal ka alarm cancel kar do,cancel_alarm
+subah wala alarm nahi chahiye hata do,cancel_alarm
+alarm band kar do kal ka,cancel_alarm
+mera alarm hata do,cancel_alarm
+alarm cancel karo abhi,cancel_alarm
+subah ka alarm off kar do,cancel_alarm
+alarm ki zaroorat nahi cancel karo,cancel_alarm
+kal subah ka alarm hata do,cancel_alarm
+alarm delete kar do,cancel_alarm
+chhutti hai alarm band karo,cancel_alarm
+अलार्म कैंसल कर दो कल का,cancel_alarm
+cancel my alarm for tomorrow,cancel_alarm
+turn off the morning alarm,cancel_alarm
+delete my alarm please,cancel_alarm
+remove the alarm,cancel_alarm
+alarm cancel kar dena,cancel_alarm
+kal ka alarm hata do,cancel_alarm
+alarm off kar do,cancel_alarm
+alarm hata do yaar,cancel_alarm
+cancel karo alarm ko,cancel_alarm
+alarm nahi chahiye band karo,cancel_alarm
+mera subah ka alarm band kar do,cancel_alarm
+alarm delete karo,cancel_alarm
+alarm off karo kal ka,cancel_alarm
+cancel the 6 am alarm,cancel_alarm
+alarm hata dena,cancel_alarm
+subah ka alarm band kar dena,cancel_alarm
+10 minute ka timer lagao,set_timer
+5 minute ke liye timer set karo,set_timer
+timer laga do 15 minute ka,set_timer
+khana pak raha hai timer lagao,set_timer
+20 minute ka timer chahiye,set_timer
+timer set karo 30 minute,set_timer
+timer chalu karo 10 minute ke liye,set_timer
+1 minute timer lagao,set_timer
+timer laga do jaldi,set_timer
+10 मिनट का टाइमर लगाओ,set_timer
+टाइमर सेट करो 5 मिनट,set_timer
+set a timer for 10 minutes,set_timer
+start a 5 minute timer,set_timer
+timer for 15 minutes please,set_timer
+set timer 20 minutes,set_timer
+timer lagao 10 minute,set_timer
+timer set karo,set_timer
+timer on karo 5 minute,set_timer
+timer chahiye 30 minute ka,set_timer
+timer laga dena 10 minute ka,set_timer
+timer set kar do 15 minute,set_timer
+timer lagao khane ke liye,set_timer
+timer chalu karo,set_timer
+timer laga do 2 minute ka,set_timer
+set karo timer 10 minute ka,set_timer
+timer on karo jaldi,set_timer
+timer set karo 20 minute ka,set_timer
+timer lagao 45 minute ka,set_timer
+timer laga do 30 minute,set_timer
+stopwatch start karo race ke liye,start_stopwatch
+stopwatch chalu karo time napna hai,start_stopwatch
+time count karo stopwatch chalu karo,start_stopwatch
+stopwatch start kar do,start_stopwatch
+stopwatch ko start karo,start_stopwatch
+स्टॉपवॉच शुरू करो,start_stopwatch
+start the stopwatch now,start_stopwatch
+begin the stopwatch,start_stopwatch
+turn on the stopwatch,start_stopwatch
+start counting with stopwatch,start_stopwatch
+stopwatch chalu kar do,start_stopwatch
+stopwatch on kar do,start_stopwatch
+time napna hai stopwatch start karo,start_stopwatch
+stopwatch start kar dena,start_stopwatch
+stopwatch ko chalu karo,start_stopwatch
+stopwatch start karo abhi,start_stopwatch
+stopwatch chalao abhi,start_stopwatch
+start karo stopwatch ko,start_stopwatch
+time count karne ke liye stopwatch chalu karo,start_stopwatch
+stopwatch start kar do jaldi,start_stopwatch
+stopwatch ko on karo,start_stopwatch
+stopwatch band karo time ruk gaya,stop_stopwatch
+stopwatch rok do ab,stop_stopwatch
+stopwatch ko band kar do,stop_stopwatch
+time count band karo stopwatch off karo,stop_stopwatch
+stopwatch stop kar do,stop_stopwatch
+stopwatch band kar do jaldi,stop_stopwatch
+stopwatch off karo,stop_stopwatch
+स्टॉपवॉच बंद करो,stop_stopwatch
+stop the stopwatch now,stop_stopwatch
+turn off the stopwatch,stop_stopwatch
+stop counting time,stop_stopwatch
+stopwatch band kar dena,stop_stopwatch
+stopwatch rok dena,stop_stopwatch
+stopwatch off kar do,stop_stopwatch
+stopwatch ko rok do,stop_stopwatch
+stopwatch band karo abhi,stop_stopwatch
+counting band karo stopwatch band karo,stop_stopwatch
+stopwatch stop karo,stop_stopwatch
+stopwatch ko off karo,stop_stopwatch
+stopwatch band kar do yaar,stop_stopwatch
+rok do stopwatch ko,stop_stopwatch
+stopwatch off karo jaldi,stop_stopwatch
+stopwatch band kar do ab,stop_stopwatch
+time napna band karo stopwatch rok do,stop_stopwatch
+stopwatch rok do abhi,stop_stopwatch
+stopwatch ko band kar do jaldi,stop_stopwatch
+abhi time kya hai batao,get_time
+time batao jaldi,get_time
+abhi kitna time hua hai,get_time
+ghadi me kya time hai,get_time
+batao time kya hua,get_time
+subah ke kitne baje hain abhi,get_time
+अभी कितने बजे हैं,get_time
+what time is it now,get_time
+tell me the time please,get_time
+whats the time,get_time
+current time batao,get_time
+time kya hai,get_time
+kitna baja hai,get_time
+batao na kitne baje hain,get_time
+abhi kya time hai,get_time
+kitne baje hain,get_time
+abhi samay kya hai,get_time
+ghadi me kitne baje hain,get_time
+time kya ho raha hai,get_time
+batao time,get_time
+abhi kitna baja hai,get_time
+time check karo batao,get_time
+kya time hai abhi,get_time
+samay batao,get_time
+aaj date kya hai batao,get_date
+aaj ki tarikh kya hai,get_date
+aaj kaun si date hai,get_date
+date batao aaj ki,get_date
+kal ki date kya hai,get_date
+aaj monday hai ya tuesday batao,get_date
+what is todays date,get_date
+tell me the date today,get_date
+what date is it,get_date
+aaj tarikh batao,get_date
+date kya hai aaj,get_date
+aaj kaun sa din hai batao,get_date
+tarikh batao aaj ki,get_date
+aaj ki date batao,get_date
+tarikh kya hai,get_date
+aaj din kya hai,get_date
+date kya hogi aaj,get_date
+aaj ki tarikh batao,get_date
+kal kya date hogi,get_date
+aaj ka date batao,get_date
+date batao na,get_date
+aaj ki date kya hai,get_date
+tarikh batao,get_date
+aaj kaun si tarikh hai,get_date
+date check karo,get_date
+aaj mausam kaisa hai batao,get_weather
+bahar mausam kaisa hai,get_weather
+kya aaj barish hogi,get_weather
+mausam batao aaj ka,get_weather
+delhi ka mausam kaisa hai,get_weather
+mumbai me mausam kaisa hai,get_weather
+aaj garmi hai ya thand hai,get_weather
+aaj dhoop niklegi kya,get_weather
+barish hogi kya aaj,get_weather
+मौसम बताओ आज का,get_weather
+whats the weather today,get_weather
+is it cold today,get_weather
+aaj ka mausam batao,get_weather
+mausam kaisa rahega,get_weather
+baarish hogi kya,get_weather
+thand kaisi hai aaj,get_weather
+garmi kaisi hai,get_weather
+mausam check karo,get_weather
+aaj weather kaisa hai,get_weather
+kal barish hogi kya,get_weather
+mausam batao delhi ka,get_weather
+weather kaisa hai aaj,get_weather
+aaj baarish ka chance hai,get_weather
+mausam kaisa hai bahar,get_weather
+whatsapp kholo jaldi,open_app
+youtube kholo,open_app
+camera kholo,open_app
+settings kholo,open_app
+maps kholo,open_app
+chrome kholo,open_app
+gmail kholo,open_app
+phone kholo,open_app
+calculator kholo,open_app
+व्हाट्सएप खोलो,open_app
+यूट्यूब खोलो,open_app
+कैमरा खोलो,open_app
+open whatsapp please,open_app
+launch youtube,open_app
+open camera now,open_app
+open settings,open_app
+open maps please,open_app
+open chrome,open_app
+open instagram,open_app
+whatsapp open karo,open_app
+camera open karo,open_app
+settings open karo,open_app
+maps open karo,open_app
+chrome open karo,open_app
+instagram open karo,open_app
+gmail open karo,open_app
+photos kholo,open_app
+cricket ka score kya hai,unknown
+taj mahal kahan par hai,unknown
+paisa kaise kamaya jata hai,unknown
+aaj ka news kya hai,unknown
+mera birthday kab aata hai,unknown
+india ka pm kaun hai abhi,unknown
+kahan ghumne jana chahiye,unknown
+phone ki battery kitni bachi hai,unknown
+ek gana gao,unknown
+chand pe kaun gaya tha pehle,unknown
+samose kaise banate hain,unknown
+tum kaun ho batao,unknown
+kya tum mujhse dosti karoge,unknown
+delhi se mumbai kitna door hai,unknown
+aaj ka horoscope kya hai,unknown
+shahrukh ki nayi film kaun si hai,unknown
+ek kavita likh do,unknown
+mujhe padhai me help karo,unknown
+how are you doing,unknown
+tell me a funny joke,unknown
+how to make chai at home,unknown
+ek kahani sunao,unknown
+mujhe bore ho raha hai kya karu,unknown

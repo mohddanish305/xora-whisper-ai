@@ -1,0 +1,477 @@
+text,intent
+स्टॉपवॉच चालू करो,start_stopwatch
+jaldi stopwatch chalu karo,start_stopwatch
+papa ko abhi phone lagao,make_call
+arre स्टॉपवाच शुरू करो yaar,start_stopwatch
+begin the stopwatch now,start_stopwatch
+please yaar 9:00 baje ka alarm set karo abhi,set_alarm
+rohan se phone pe baat karo,make_call
+daud ka time napna hai stopwatch chalu karo,start_stopwatch
+jaldi batao kitne baje hain abhi,get_time
+countdown shuru karo 45 minute ka,set_timer
+call karo sneha ko jaldi,make_call
+utha lo yaar koi important call hai,answer_call
+call band kar dena,end_call
+कल सुबह 8 बजे अलार्म लगाना,set_alarm
+आज कौन सी तारीख है,get_date
+call receive karo na,answer_call
+ek minut कॉल काट दो,reject_call
+amit ka number dial karo,make_call
+batao na time kya hai,get_time
+photos खोल दो abhi,open_app
+jaldi stop the stopwatch zara,stop_stopwatch
+launch whatsapp for me,open_app
+yaar what time is it jaldi,get_time
+आवाज़ बंद करो na,mute_call
+facebook me jao,open_app
+chai ke liye 10 minute timer laga do,set_timer
+arre reject the call zara,reject_call
+फोन रख दो,end_call
+bhai alarm hata do,cancel_alarm
+ghadi me kitna baja hai,get_time
+call ko ignore karo kaat ke,reject_call
+फोन काट दो,reject_call
+reject kar do is call ko,reject_call
+सुबह उठने के लिए अलार्म लगाओ,set_alarm
+chrome ऐप खोलो,open_app
+कॉल होल्ड पर रखो please,hold_call
+delhi se mumbai kitni door hai,unknown
+amit को फोन लगाओ jaldi,make_call
+aaj baarish ka chance hai kya,get_weather
+jaldi स्टॉपवॉच चालू करो zara,start_stopwatch
+jaldi daddy ko phone karo,make_call
+stopwatch on karo jaldi,start_stopwatch
+aaj dhoop hai kya,get_weather
+please yaar call rahul,make_call
+ek minute youtube open karo yaar,open_app
+decline karo yaar,reject_call
+please अभी टाइम क्या है abhi,get_time
+whatsapp kholo abhi,open_app
+kaat do jaldi,reject_call
+aaj khane me kya banaye,unknown
+aaj ka horoscope batao,unknown
+सुबह का अलार्म हटा दो,cancel_alarm
+arre alarm laga do 5:30 baje,set_alarm
+uski call cut kar dena,reject_call
+स्टॉपवाच शुरू करो,start_stopwatch
+timer set karo jaldi,set_timer
+ek kaam karo what's the date today,get_date
+arre आज मौसम कैसा है na,get_weather
+jaldi answer the phone,answer_call
+ek kaam karo call band karo,end_call
+bhai कॉल खत्म करो zara,end_call
+is it hot outside today,get_weather
+paisa kaise kamaye,unknown
+ek minute recipe batao zara,unknown
+call disconnect kar do,end_call
+please yaar weather batao na,get_weather
+stopwatch ko start kar do,start_stopwatch
+ek shayari sunao,unknown
+kal ki date kya hogi,get_date
+phone pe baat kar lo,answer_call
+set a timer for 25 minutes please,set_timer
+arre आवाज़ बंद करो na,mute_call
+अलार्म कैंसिल कर दो,cancel_alarm
+bhai launch settings yaar,open_app
+please who won the match abhi,unknown
+what day is it today,get_date
+please yaar alaram laga do 9 baje na,set_alarm
+arre स्टॉपवाच रोको please,stop_stopwatch
+arre hold pe rakho yaar,hold_call
+mera birthday kab hai,unknown
+please coll amit abhi,make_call
+bhai call receive karo,answer_call
+what is the time right now,get_time
+आज की तारीख बताओ,get_date
+timer on karo 45 minute,set_timer
+mute pe daal do call ko,mute_call
+go to settings,open_app
+start counting time,start_stopwatch
+stopwatch ruk gaya band kar do,stop_stopwatch
+hold the call,hold_call
+ek minute stopwatch chalao yaar,start_stopwatch
+ek minute phone utha lo abhi,answer_call
+ek minute reject the call yaar,reject_call
+yaar facebook chalu karo please,open_app
+9 बजे अलार्म सेट करो,set_alarm
+go to photos,open_app
+इस कॉल को काट दो,reject_call
+arre phone utha jaldi,answer_call
+arre aaj barish hogi kya na,get_weather
+daddy को फोन मिलाओ,make_call
+please आवाज़ बंद करो jaldi,mute_call
+utha lo call aa gayi,answer_call
+arre alarm hata do jaldi,cancel_alarm
+please phone utha please,answer_call
+chup raho mute karo,mute_call
+sun na सात baje alarm laga do jaldi,set_alarm
+ek minute mujhe 6:30 baje utha dena na,set_alarm
+kitna time hua,get_time
+utha le phone,answer_call
+bahar garmi hai ya thand,get_weather
+kal ka alarm nahi chahiye hata do,cancel_alarm
+ruko zara hold karo call,hold_call
+phone kaat do yaar,reject_call
+start a 20 minute timer,set_timer
+stopwatch ko rok do ab,stop_stopwatch
+yaar stopwatch off karo jaldi,stop_stopwatch
+mic ko band kar do zara,mute_call
+nahi uthani call kaat do,reject_call
+open the gmail app please,open_app
+call khatam karo jaldi,end_call
+call karo didi ko jaldi,make_call
+kal 7:15 baje ka alarm laga do,set_alarm
+youtube khol do jaldi,open_app
+wake me up tomorrow at आठ,set_alarm
+sun na today's date batao jaldi,get_date
+yaar stopwatch start,start_stopwatch
+jaldi hang up the call,end_call
+mujhe ek kahani sunao,unknown
+please stopwatch chalu karo zara,start_stopwatch
+stop counting now,stop_stopwatch
+jaldi stopwatch off karo abhi,stop_stopwatch
+ek kaam karo अभी टाइम क्या है please,get_time
+jaldi kuch bhi bolo yaar,unknown
+bhai alarm cancel kar do zara,cancel_alarm
+ek kaam karo subah 7 baje alarm lagao jaldi,set_alarm
+sun na aaj date kya hai abhi,get_date
+ek chutkula sunao,unknown
+spotify me jao,open_app
+ek kaam karo mausam kaisa hai yaar,get_weather
+phone rakh dena,end_call
+kal mausam kaisa rahega,get_weather
+ek kaam karo pick up the call,answer_call
+aaj tarikh kya hai batao,get_date
+yaar whatsapp kholo,open_app
+call aa rahi hai kaat do,reject_call
+arre call khatam karo zara,end_call
+hang up the call na,end_call
+silence the mic,mute_call
+sun na hold the call,hold_call
+please yaar launch settings abhi,open_app
+ek gana sunao,unknown
+अमित ka number dial karo,make_call
+yaar aaj barish hogi kya,get_weather
+is call ko cut karo,reject_call
+ek kaam karo calculator chalu karo please,open_app
+jaldi delete the alarm,cancel_alarm
+dial kavya now,make_call
+please yaar stopwatch start zara,start_stopwatch
+mom ko phone milao,make_call
+arre स्टॉपवाच शुरू करो jaldi,start_stopwatch
+sun na 12 min timar yaar,set_timer
+टाइमर लगाओ 15 मिनट का,set_timer
+stopwatch chalao yaar,start_stopwatch
+please yaar कॉल खत्म करो jaldi,end_call
+yaar 20 मिनट timer laga do zara,set_timer
+incoming call ko answer do,answer_call
+amit se call lagao na,make_call
+motivation do mujhe,unknown
+phone baj raha hai uthao,answer_call
+sun na reject the call please,reject_call
+please yaar is call ko cut karo yaar,reject_call
+haan bol do phone pe,answer_call
+ek minute mausam batao lucknow ka,get_weather
+jaldi phone utha yaar,answer_call
+today's date batao please,get_date
+ek kaam karo aaj date kya hai,get_date
+arre phone rakh do,end_call
+sun na date batao,get_date
+please yaar subah 6:00 baje alarm lagao,set_alarm
+chand par kaun gaya tha,unknown
+yaar कॉल बंद करो,end_call
+phone rakh do ab,end_call
+ek kaam karo aaj kya date hai please,get_date
+kavya को फोन लगाओ,make_call
+mujhe neend aa rahi hai,unknown
+gmail khol do jaldi,open_app
+आज की तारीख क्या है na,get_date
+subah jaldi uthna hai alarm laga do,set_alarm
+कॉल मत उठाओ,reject_call
+ek minute stop the stopwatch please,stop_stopwatch
+mera weight kitna hai,unknown
+please phone open karo na,open_app
+don't answer just cut it,reject_call
+neend se uthane ke liye alarm lagao,set_alarm
+abhi kitne baje hain yaar,get_time
+tell me the current time,get_time
+bhai आज कौन सी तारीख है,get_date
+call attend karo,answer_call
+ek kaam karo 5 मिनट timer laga do jaldi,set_timer
+rahul bhai ko call karo jaldi,make_call
+please समय क्या है abhi,get_time
+amit को अभी कॉल लगाओ,make_call
+phone uthake hello karo,answer_call
+how is the weather outside,get_weather
+stopwatch rok do,stop_stopwatch
+timer chalu karo 15 minute zara,set_timer
+biryani kaise banate hain jaldi,unknown
+jaldi pick up the coll,answer_call
+counting band karo stopwatch off karo,stop_stopwatch
+bhai stopwatch off karo,stop_stopwatch
+call utha ke baat karo,answer_call
+abhi raat ke kitne baje hain,get_time
+please yaar delete the alarm please,cancel_alarm
+stopwatch stop kar do jaldi,stop_stopwatch
+mute yourself on call,mute_call
+yaar start the stopwatch please,start_stopwatch
+दो मिनट होल्ड करो,hold_call
+jaldi phone utha abhi,answer_call
+arre decline karo jaldi,reject_call
+receive karo call ko,answer_call
+arre hold pe rakho,hold_call
+please call mute kar do na,mute_call
+bhai 3 मिनट का टाइमर लगाओ jaldi,set_timer
+sun na phone utha abhi,answer_call
+bhai mera alarm band kar do,cancel_alarm
+set alarm for tomorrow morning,set_alarm
+timer on karo 30 minute,set_timer
+jaldi bhaiya को फोन लगाओ please,make_call
+jaldi hold pe rakho yaar,hold_call
+समय क्या है na,get_time
+sun na 60 minute timer set karo,set_timer
+mera naam kya hai zara,unknown
+call cut kar do zara,reject_call
+amit se call lagao zara,make_call
+hang the phone up,end_call
+jaldi mic mute karo please,mute_call
+yaar stopwatch stop kar do na,stop_stopwatch
+start a 45 minute timer,set_timer
+subah ke kitne baje hain,get_time
+kal subah ke liye alarm chahiye,set_alarm
+answer kar do call,answer_call
+hold the call zara,hold_call
+jaldi haan call receive karo yaar,answer_call
+7 minute ke liye timer chahiye,set_timer
+arre facebook खोल दो abhi,open_app
+alarm set kar do subah ke liye,set_alarm
+ek minute mute the call,mute_call
+dial rahul now,make_call
+please आवाज़ बंद करो yaar,mute_call
+6:00 baje uthna hai alarm laga dena,set_alarm
+end this call please,end_call
+yaar kolkata ka weather batao jaldi,get_weather
+ek minute 7 baje ka alaram set karo,set_alarm
+spam call hai kaat do,reject_call
+awaz band kar do call pe,mute_call
+please mute karo na,mute_call
+mujhe 7 am baje utha dena na,set_alarm
+india ka pm kaun hai,unknown
+mausam batao lucknow ka jaldi,get_weather
+पापा को अभी कॉल लगाओ,make_call
+bhai chrome open karo abhi,open_app
+kahan ghumne jaye,unknown
+date batao,get_date
+mujhe chrome chahiye kholo,open_app
+mujhe 5 baje jaga dena,set_alarm
+tell me a story,unknown
+thoda wait karo hold pe,hold_call
+subah wala alarm band kar do,cancel_alarm
+call aa rahi hai utha lo,answer_call
+sun na कॉल काट दो abhi,reject_call
+समय क्या है abhi,get_time
+ek minute कॉल होल्ड करो na,hold_call
+rakh do phone ab,end_call
+आज बारिश होगी क्या,get_weather
+aaj kaun sa din hai,get_date
+amit ko phone milao,make_call
+mera alarm band kar do zara,cancel_alarm
+tell me a joke please,unknown
+alarm hata do zara,cancel_alarm
+please yaar आवाज़ बंद करो yaar,mute_call
+jaldi कॉल होल्ड पर रखो zara,hold_call
+ek kaam karo mute the call abhi,mute_call
+please mic band kar do na,mute_call
+bhai call mute kar do zara,mute_call
+call band karo na,end_call
+alarm delete kar do abhi,cancel_alarm
+cricket score kya hai,unknown
+15 मिनट timer laga do jaldi,set_timer
+bhai mom ko call lagao please,make_call
+please कॉल बंद करो,end_call
+is number ki call mat uthao,reject_call
+mom ko phone karo please,make_call
+please yaar aaj kya date hai na,get_date
+do minute hold karo,hold_call
+didi ko ring karo,make_call
+rohan se call lagao,make_call
+yaar phone rakh do,end_call
+टाइमर लगाओ 25 मिनट का,set_timer
+set a timer for 20 minutes,set_timer
+1 minute ke liye timer chahiye,set_timer
+please 5 min timer,set_timer
+hold pe daal do main aata hun,hold_call
+ek minute pick the call please,answer_call
+स्टॉपवॉच रोक दो,stop_stopwatch
+please 8:45 बजे अलार्म सेट करो,set_alarm
+pause the stopwatch,stop_stopwatch
+माइक बंद कर दो,mute_call
+अमित se baat karni hai call karo,make_call
+ek minute अलार्म कैंसल करो abhi,cancel_alarm
+yaar set a timer for 7 minutes yaar,set_timer
+please recipe batao abhi,unknown
+time count karna hai stopwatch on karo,start_stopwatch
+mujhe subah uthana hai alarm set karo,set_alarm
+sun na 6 am baje alarm laga do,set_alarm
+hold on let me check,hold_call
+facebook app start karo,open_app
+whatsapp खोल दो जल्दी,open_app
+jaldi आज की तारीख क्या है,get_date
+jaldi call kaat do,reject_call
+ek minute ruko call hold pe daalo,hold_call
+arre launch calculator,open_app
+please yaar reject karo call zara,reject_call
+आवाज़ म्यूट करो,mute_call
+kavya ko ring karo,make_call
+time kya hua hai,get_time
+please call hold karo,hold_call
+sun na coll ko hold pe daalo,hold_call
+time ruk gaya stopwatch band karo,stop_stopwatch
+yaar kuch bhi bolo jaldi,unknown
+phone ki battery kitni hai,unknown
+ek minute kitne baje hain abhi jaldi,get_time
+बात हो गई कॉल बंद करो,end_call
+phone uthao jaldi,answer_call
+kal 8 baje ka alarm laga do,set_alarm
+taj mahal kahan hai,unknown
+mumbai me thand kaisi hai,get_weather
+race ke liye stopwatch chalu karo,start_stopwatch
+arre call mute kar do,mute_call
+yaar dial arjun zara,make_call
+turn off my alarm,cancel_alarm
+jaldi mumbai का मौसम बताओ please,get_weather
+sun na recipe batao zara,unknown
+put this call on hold please,hold_call
+facebook खोल दो जल्दी,open_app
+ek minut chrome chalu karo,open_app
+jaldi cancel my alarm abhi,cancel_alarm
+launch settings for me,open_app
+8 baje uthna hai alarm laga dena,set_alarm
+hello bol do,answer_call
+samose ki recipe batao,unknown
+please 60 minute timer set karo jaldi,set_timer
+bhai kuch bhi bolo,unknown
+ek kaam karo hold pe rakho,hold_call
+open the camera app please,open_app
+ek kaam karo kya barish hogi,get_weather
+arre camera खोलो please,open_app
+yaar stopwatch off karo na,stop_stopwatch
+ek minute mausam batao delhi ka,get_weather
+wake me up tomorrow at 9,set_alarm
+ek minute 20 minute timer set karo yaar,set_timer
+ek minute stopwatch start karo jaldi,start_stopwatch
+bhai alarm off kar do,cancel_alarm
+settings launch kar do,open_app
+arre aaj barish hogi kya jaldi,get_weather
+please mera naam kya hai please,unknown
+kolkata me thand kaisi hai,get_weather
+aaj ka news batao,unknown
+ek kaam karo कॉल उठा लो,answer_call
+chrome launch kar do,open_app
+meri awaz nahi jani chahiye mute karo,mute_call
+call ko uthao aur baat karo,answer_call
+ek minute स्टॉपवॉच चालू करो zara,start_stopwatch
+ek kaam karo stopwatch band karo,stop_stopwatch
+दिल्ली में आज मौसम कैसा रहेगा,get_weather
+khana ban raha hai timer lagao,set_timer
+baat khatam phone rakho,end_call
+mic off kar do,mute_call
+call receive kar lo please,answer_call
+ek kaam karo subah wala alaram cancel karo jaldi,cancel_alarm
+bhai time kya hua hai,get_time
+will it rain today,get_weather
+put the call on mute,mute_call
+ek kaam karo stopwatch rok do please,stop_stopwatch
+hold the call jaldi,hold_call
+राहुल ko abhi phone lagao,make_call
+rahul ko call karo,make_call
+what time is it,get_time
+call ko wait pe rakho,hold_call
+mausam kaisa hai,get_weather
+maps ऐप खोलो,open_app
+please yaar what's the date today please,get_date
+wait hold the call,hold_call
+disconnect the call now,end_call
+please alarm off kar do yaar,cancel_alarm
+jaldi call kaat do jaldi,reject_call
+mujhe ek joke sunao yaar,unknown
+ek kaam karo stopwatch off karo,stop_stopwatch
+call mute kar do,mute_call
+ek minute timer chalu karo 15 minute jaldi,set_timer
+bye bol ke call band karo,end_call
+jaipur में आज मौसम कैसा रहेगा,get_weather
+baat ho gayi phone rakh do,end_call
+alarm off kar do kal ka,cancel_alarm
+set a timer for 12 minutes,set_timer
+call pick karo abhi,answer_call
+set timer for cooking 1 minutes,set_timer
+answer the phone yaar,answer_call
+please yaar mujhe ek joke sunao,unknown
+कॉल खत्म कर दो,end_call
+call khatam karo ab,end_call
+yaar ruko hold karo jaldi,hold_call
+call end kar do abhi,end_call
+set an alarm for आठ na,set_alarm
+yaar स्टॉपवाच रोको yaar,stop_stopwatch
+call decline kar do,reject_call
+अभी कितना समय हुआ,get_time
+कल सुबह 6 am बजे अलार्म लगाना,set_alarm
+cancel the morning alarm,cancel_alarm
+coll kaat do,reject_call
+gmail app start karo,open_app
+jaldi explain gravity jaldi,unknown
+chai ke liye 5 minute timer laga do,set_timer
+incoming call receive karo,answer_call
+sun na mausam batao kolkata ka na,get_weather
+yaar instagram kholo,open_app
+countdown shuru karo 15 minute ka,set_timer
+ek kaam karo end the coll,end_call
+remove all my alarms,cancel_alarm
+jaldi 9:00 baje ka alarm set karo na,set_alarm
+hang up the coll yaar,end_call
+decline the incoming call,reject_call
+kaat do phone,reject_call
+please 10 बजे का अलार्म लगाओ na,set_alarm
+yaar स्टॉपवॉच बंद करो yaar,stop_stopwatch
+कॉल मत उठाओ काट दो,reject_call
+main bol nahi sakta mute karo,mute_call
+mujhe 6:00 baje jaga dena,set_alarm
+aaj ka din kya hai,get_date
+ek accha restaurant batao,unknown
+chhutti hai alarm cancel karo,cancel_alarm
+mic band kar do zara,mute_call
+mera sara alarm hata do,cancel_alarm
+time dekh ke batao,get_time
+alarm off kar do zara,cancel_alarm
+aaj monday hai ya tuesday,get_date
+12 मिनट के लिए टाइमर सेट करो,set_timer
+abhi time kya hai yaar,get_time
+7 मिनट के लिए टाइमर सेट करो,set_timer
+arre hold pe rakho na,hold_call
+tell me today's date,get_date
+arey call utha lo,answer_call
+abhi time kya hai,get_time
+call hold pe rakh do,hold_call
+स्टॉपवॉच ऑन करो,start_stopwatch
+sun na alarm band karo zara,cancel_alarm
+call pe mute laga do,mute_call
+ek minut कॉल खत्म करो jaldi,end_call
+mummy se phone pe baat karo,make_call
+kya tum mujhse pyaar karte ho,unknown
+arre call priya zara,make_call
+घड़ी में क्या टाइम है,get_time
+स्टॉपवॉच बंद कर दो,stop_stopwatch
+gym jana chahiye kya,unknown
+tum kaun ho,unknown
+pick up the call jaldi,answer_call
+स्टॉपवॉच शुरू कर दो,start_stopwatch
+bhai mausam kaisa hai,get_weather
+anita को फोन मिलाओ,make_call
+alarm ki zaroorat nahi hai cancel karo,cancel_alarm
+मम्मी se baat karni hai call karo,make_call
+call amit jaldi,make_call
+mujhe youtube chahiye kholo,open_app
+yaar batao kitne baje hain,get_time
+कॉल को होल्ड पर डालो,hold_call
+आज दिन कौन सा है,get_date
+cut this call please,reject_call

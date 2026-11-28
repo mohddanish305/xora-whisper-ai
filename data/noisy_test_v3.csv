@@ -1,0 +1,58 @@
+text,intent
+कल सुबह सिक्स बजे अलाम लगाइ,set_alarm
+कल सुबह छे बजे अलाम लगाइ,set_alarm
+सुबह 5 बजे अलाम लगा दो,set_alarm
+सुबह 7 बजे अलाम लगाइ,set_alarm
+रात 10 बजे अलाम लगा दू,set_alarm
+अलाम बैट कर दो,cancel_alarm
+अलाम कैंसल कई,cancel_alarm
+सुबह वाला वलाम हटाडू,cancel_alarm
+टेन मिनिट का टाइमर लगाओ,set_timer
+फाइव मिनिट का टाइमर लगाओ,set_timer
+टाइम बैट करो,set_timer
+स्टॉपवॉच चालू करो,start_stopwatch
+स्टॉपवॉच स्टॉट करो,start_stopwatch
+स्टॉपवॉच बैट करो,stop_stopwatch
+स्टॉपवॉच रोको,stop_stopwatch
+अभी कितने बजे है,get_time
+अभी टाइम क्या है,get_time
+टाइम बताओ,get_time
+आज क्या डेट है,get_date
+कल की डेट क्या है,get_date
+आज का दिन कौनसा है,get_date
+आज तारीख क्या है,get_date
+मुंबई में मौसम कैसा है,get_weather
+बाहर बारिश हो रही है क्या,get_weather
+यूट्यूब खोल दो,open_app
+वॉट्सएप कोल डू,open_app
+इंस्टाग्राम खोल दू,open_app
+क्रोम खोल दू,open_app
+राहुल को कॉल लगाओ,make_call
+माँ को कॉल करो,make_call
+कॉल उठालो,answer_call
+कॉल अटेंड करो,answer_call
+फोन उठालो,answer_call
+कॉल काटदू,reject_call
+कॉल रेजेक्ट कर दो,reject_call
+कॉल मातृ उठाओ,reject_call
+कॉल एंड करो,end_call
+फोन काट दू,end_call
+कॉल बैट करो,end_call
+कॉल मूट करदो,mute_call
+कॉल की आवाज बैट करो,mute_call
+कॉल होल्ड पर राख हो,hold_call
+कॉल को होल्ड करो,hold_call
+मुझे एक जोक सुनाओ,unknown
+तुम कौन हो,unknown
+आज खाना क्या खौ,unknown
+कल सुबह 7 बजे अलाम लगाई,set_alarm
+ट्वेंटी मिनिट का टाइमर लगाओ,set_timer
+आज का मौसम कैसा रहेगा,get_weather
+गैलरी कोल दू,open_app
+पापा को कॉल लगाओ,make_call
+हाँ बोल दू फोन पे,answer_call
+कॉल कट कर दो,end_call
+स्टॉपवाच पॉस करो,stop_stopwatch
+अभी कितना टाइम हुआ,get_time
+आज संडे है क्या,get_date
+एक मिनिट का टाइमर लगाओ,set_timer

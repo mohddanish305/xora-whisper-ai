@@ -1,0 +1,35 @@
+{
+  "architecture": "TinyCNN",
+  "embedding_dim": 256,
+  "kernel_sizes": [3, 4, 5],
+  "labels": {
+    "0": "answer_call", "1": "cancel_alarm", "2": "end_call",
+    "3": "get_date", "4": "get_time", "5": "get_weather",
+    "6": "hold_call", "7": "make_call", "8": "mute_call",
+    "9": "open_app", "10": "reject_call", "11": "set_alarm",
+    "12": "set_timer", "13": "start_stopwatch",
+    "14": "stop_stopwatch", "15": "unknown"
+  },
+  "max_len": 32,
+  "metrics_v3": {
+    "status": "PASS >=95% — ship Tiny CNN, no MiniLM needed",
+    "test_accuracy": 0.962,
+    "test_rows": 476,
+    "onnx_test_accuracy": 0.962,
+    "macro_f1": 0.965
+  },
+  "model_type": "tiny-cnn-intent",
+  "num_filters": 256,
+  "num_labels": 16,
+  "num_parameters": 1143824,
+  "onnx": {
+    "input_dtype": "int64",
+    "input_name": "input",
+    "input_shape": "batch x 32",
+    "int8_file": "intent_model_int8.onnx",
+    "int8_size_mb": 1.1,
+    "output_name": "logits"
+  },
+  "tokenizer": "word-level, lowercase, regex Devanagari + [a-z0-9], <pad>=0, <unk>=1",
+  "vocab_size": 608
+}

@@ -1,0 +1,9 @@
+# Training requirements for train_tiny_intent.ipynb (Google Colab, T4 GPU).
+# Colab installs these with: !pip install -q torch scikit-learn pandas onnx onnxruntime onnxscript
+# No strict version pins — Colab's current versions are used.
+torch>=2.0
+scikit-learn>=1.3
+pandas>=2.0
+onnx>=1.14
+onnxruntime>=1.16
+onnxscript>=0.1

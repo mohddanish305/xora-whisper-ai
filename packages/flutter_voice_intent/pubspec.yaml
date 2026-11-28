@@ -1,0 +1,49 @@
+name: flutter_voice_intent
+description: >-
+  Offline on-device voice-command package: Xora Whisper AI (fine-tuned
+  Whisper-tiny Hindi, 79.5 MB, WER 68.1%) for listening, Tiny Intent v3
+  CNN (96.2% test accuracy) for understanding, OCR document reading +
+  image description, and male/female Indian-accent TTS (speaking).
+  Built for Danish Sheikh's combined Tiny Intent Model.
+version: 0.2.0
+homepage: https://github.com/danishappdev/flutter_voice_intent
+repository: https://github.com/danishappdev/flutter_voice_intent
+
+environment:
+  sdk: ^3.4.0
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # ONNX Runtime (Dart FFI bindings) — runs the Tiny Intent v3 int8 model.
+  onnxruntime: ^1.4.1
+  # sherpa-onnx — runs Xora Whisper AI on-device (Android/iOS).
+  # See XoraWhisperTranscriber: loads encoder.int8.onnx +
+  # decoder.int8.onnx + tokens.txt from the app's documents dir.
+  sherpa_onnx: ^2.0.2
+  # On-device speech recognition (offline fallback when Whisper is not
+  # configured). Hi-IN / en-IN.
+  speech_to_text: ^7.5.0
+  # Text-to-speech with hi-IN / en-IN voices, male/female choice.
+  flutter_tts: ^4.2.5
+  # On-device OCR (Devanagari + Latin) for document reading.
+  google_mlkit_text_recognition: ^1.0.3
+  image_picker: ^1.2.4
+  http: ^1.6.0
+  path_provider: ^2.1.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/vocab.json
+    - assets/labels.json
+    # intent_model_int8.onnx is NOT shipped in git (see assets/README_ASSETS.md).
+    # Copy it from Drive (MyDrive/voice_command_ai/model_v3/) into assets/
+    # and uncomment the line below before publishing.
+    # - assets/intent_model_int8.onnx

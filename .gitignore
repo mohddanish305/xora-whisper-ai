@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+venv/
+.venv/
+env/
+
+# Jupyter / Colab
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Secrets / local config
+.env
+*.env
+
+# Large training checkpoints — do NOT commit these.
+# The small int8 model IS committed (see below).
+model/*.pt
+model/*.data
+model/intent_model.onnx
+
+# Keep these when they arrive from Colab — do not ignore them:
+# model/intent_model_int8.onnx
+# model/labels.json
+# model/vocab.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Flutter / Dart (generated, do not commit)
+**/.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+packages/flutter_voice_intent/pubspec.lock
+
+# React build output (do not commit)
+packages/react-voice-intent/example/dist/
+packages/react-voice-intent/**/node_modules/

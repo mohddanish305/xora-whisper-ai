@@ -1,0 +1,32 @@
+# Changelog
+
+## 0.2.0 — 2026-11-28
+
+- **Xora Whisper AI** — the user's own fine-tuned Whisper-tiny Hindi
+  (79.5 MB, WER 68.1% on the full 418-sample FLEURS test, 0.77 s
+  latency). New `XoraWhisperTranscriber` runs it fully on-device via
+  sherpa-onnx (`encoder.int8.onnx` + `decoder.int8.onnx` +
+  `tokens.txt`); new `ModelDownloader.downloadXora()` /
+  `downloadXoraOnnx()` fetch the model files on first run.
+- **Tiny Intent v3** (96.2% test accuracy, beats v2's 95.4%):
+  `vocab.json` rebuilt from `train_v3.csv` (608 words, 9,530 bytes);
+  ONNX now comes from Drive `model_v3/`.
+- `WhisperTranscriber` now points at the Xora Hugging Face repo
+  (`danishappdev/xora-whisper-ai`) once uploaded; the 926 MB
+  Whisper-small path is removed (it never fit the 100 MB limit).
+- Conversion notebook `training/convert_xora_to_onnx.ipynb` produces
+  the sherpa-onnx files from the fine-tuned safetensors model.
+
+## 0.1.0 — 2026-11-26
+
+- Initial release.
+- Tiny Intent v2 classifier (ONNX int8, 95.4% test accuracy) with the
+  exact training tokenizer (32-token int64 input).
+- Whisper transcription via Hugging Face Inference (fine-tuned
+  Whisper-small Hindi, WER 31.1%) + on-device speech fallback.
+- VoiceAssistant with 16 intents, regex slots, device-actions interface,
+  and the 0.70-confidence fallback rule.
+- Male/female Indian-accent TTS via `flutter_tts` (hi-IN / en-IN).
+- DocumentReader (ML Kit OCR, Devanagari + Latin) and ImageDescriber
+  (BLIP caption → Hindi).
+- Example app: mic, type box, image upload, voice toggle, history.

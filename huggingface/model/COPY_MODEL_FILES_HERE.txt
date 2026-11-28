@@ -1,0 +1,26 @@
+Xora Whisper AI — files to copy into this folder before uploading to Hugging Face.
+Source: Kaggle notebook Version 5 Output (26 Nov 2026, 22:40 IST),
+folder model_whisper_tiny/whisper-tiny-hindi-final/ — 79.5 MB total.
+
+Copy these 7 files here:
+- config.json
+- generation_config.json
+- model.safetensors        (75.54 MB)
+- preprocessor_config.json
+- processor_config.json
+- tokenizer.json           (3.93 MB)
+- tokenizer_config.json
+
+Also copy from the project repo:
+- docs/benchmark_xora_whisper.png  ->  benchmark_xora_whisper.png (in this folder)
+
+Already in this folder:
+- README.md (model card, updated 28 Nov 2026)
+
+Then upload the whole folder to Hugging Face repo:
+  HF_USERNAME_HERE/xora-whisper-ai
+(Replace HF_USERNAME_HERE with the real Hugging Face username.)
+
+DO NOT upload the 926 MB fine-tuned Whisper-small model here —
+it lives in Drive (MyDrive/voice_command_ai/model_whisper_finetuned/)
+and does NOT fit the 100 MB rule.
