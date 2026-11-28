@@ -22,7 +22,7 @@ Whisper-small's 31.1%. That is the under-100 MB trade-off — Xora is
 79.5 MB total, the small model is 926 MB. On short voice commands the
 real-world accuracy is better than on FLEURS read speech.
 
-![Xora Whisper AI benchmark](https://raw.githubusercontent.com/GITHUB_USERNAME_HERE/voice_command_ai/main/docs/benchmark_xora_whisper.png)
+![Xora Whisper AI benchmark](https://raw.githubusercontent.com/mohddanish305/xora-whisper-ai/main/docs/benchmark_xora_whisper.png)
 
 ## Install
 

@@ -5,9 +5,9 @@ description: >-
   CNN (96.2% test accuracy) for understanding, OCR document reading +
   image description, and male/female Indian-accent TTS (speaking).
   Built for Mohd Danish's combined Tiny Intent Model.
-version: 0.2.0
-homepage: https://github.com/danishappdev/flutter_voice_intent
-repository: https://github.com/danishappdev/flutter_voice_intent
+version: 0.2.1
+homepage: https://github.com/mohddanish305/xora-whisper-ai
+repository: https://github.com/mohddanish305/xora-whisper-ai
 
 environment:
   sdk: ^3.4.0

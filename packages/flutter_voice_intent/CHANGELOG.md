@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.1 — 2026-11-28
+
+- Fixed the `WhisperTranscriber` example: the Hugging Face model id is
+  `mohddanish305/xora-whisper-ai` (the published 0.2.0 README showed the
+  wrong `danishappdev` username, a repo that does not exist).
+- Fixed `homepage` / `repository` in pubspec.yaml: the GitHub repo is
+  `mohddanish305/xora-whisper-ai` (renamed from `voice_command_ai`).
+- Fixed the benchmark chart link in the README (real repo URL).
+- Corrected the README note: `flutter analyze` was run on 28 Nov 2026
+  with 0 errors.
+
 ## 0.2.0 — 2026-11-28
 
 - **Xora Whisper AI** — the user's own fine-tuned Whisper-tiny Hindi
