@@ -185,14 +185,24 @@ from datasets import Dataset, concatenate_datasets
 def prepare_all(rows, name):
     # Kaggle fix (v5 se): datasets .map() yahan atak jata hai (num_proc=2 par 49 min,
     # num_proc=1 par 25+ min, 0/2120, koi error nahi) — isliye seedha Python loop.
-    feats, labs = [], []
+    # FIX 2026-12-05 (Colab run 4 RAM crash at ~1000/2120): poori feats list ek saath
+    # RAM me rakhne se runtime crash ho jata hai — har 500 samples par Arrow
+    # Dataset banao aur list khaali karo (gc.collect ke saath), taaki peak RAM
+    # ~500 samples tak simit rahe. Data aur recipe same hai.
+    import gc
+    chunks, feats, labs = [], [], []
+    n = len(rows)
     for i, ex in enumerate(rows):
         out = prepare(ex)
         feats.append(out["input_features"])
         labs.append(out["labels"])
-        if (i + 1) % 500 == 0:
-            print(f"{name}: {i+1}/{len(rows)} prepared")
-    return Dataset.from_dict({"input_features": feats, "labels": labs})
+        if (i + 1) % 500 == 0 or i + 1 == n:
+            chunks.append(Dataset.from_dict({"input_features": feats, "labels": labs}))
+            print(f"{name}: {i+1}/{n} prepared")
+            del feats, labs
+            feats, labs = [], []
+            gc.collect()
+    return chunks[0] if len(chunks) == 1 else concatenate_datasets(chunks)
 
 train_fleurs = prepare_all(fleurs["train"], "fleurs-train")
 train_cv = prepare_all(cv_rows, "cv-train")
