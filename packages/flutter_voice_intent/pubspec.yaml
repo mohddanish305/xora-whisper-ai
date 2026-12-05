@@ -1,11 +1,8 @@
 name: flutter_voice_intent
 description: >-
-  Offline on-device voice-command package: Xora Whisper AI (fine-tuned
-  Whisper-tiny Hindi, 79.5 MB, WER 68.1%) for listening, Tiny Intent v3
-  CNN (96.2% test accuracy) for understanding, OCR document reading +
-  image description, and male/female Indian-accent TTS (speaking).
-  Built for Mohd Danish's combined Tiny Intent Model.
-version: 0.2.1
+  Offline on-device voice commands for Flutter: Xora Whisper AI listens,
+  Tiny Intent understands, Indian-accent TTS speaks.
+version: 0.2.2
 homepage: https://github.com/mohddanish305/xora-whisper-ai
 repository: https://github.com/mohddanish305/xora-whisper-ai
 

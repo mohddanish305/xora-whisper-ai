@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.2 — 2026-12-05
+
+- **pub.dev score fixes (140 → 160 points):** shortened the package
+  description to 121 characters (was 323, over the 180-character limit),
+  and fixed the doc-comment lint in `slot_extractor.dart` (angle
+  brackets `<name>` → `[name]`).
+- Homepage/repository already point at `mohddanish305/xora-whisper-ai`
+  (the 0.2.1 fixes, which were retracted — this version restores them).
+- README: install snippet now `^0.2.2`; step 4 corrected — the 6
+  safetensors files are already live on Hugging Face, not "only on
+  Kaggle Output".
+
 ## 0.2.1 — 2026-11-28
 
 - Fixed the `WhisperTranscriber` example: the Hugging Face model id is

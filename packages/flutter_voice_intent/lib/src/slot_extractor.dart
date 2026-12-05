@@ -158,7 +158,7 @@ class SlotExtractor {
     return m?.group(1);
   }
 
-  /// "<name> ko call lagao" / "call <name> se" -> name.
+  /// "[name] ko call lagao" / "call [name] se" -> name.
   static String? _extractContact(String text) {
     final m = RegExp(
       r'([A-Za-z\u0900-\u097F]+)\s+ko\s+call',

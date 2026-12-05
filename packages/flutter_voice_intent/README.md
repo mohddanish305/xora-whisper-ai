@@ -28,7 +28,7 @@ real-world accuracy is better than on FLEURS read speech.
 
 ```yaml
 dependencies:
-  flutter_voice_intent: ^0.2.0
+  flutter_voice_intent: ^0.2.2
 ```
 
 ## Setup — model files
@@ -54,15 +54,14 @@ dependencies:
    ```
    Pass `xora` as `VoiceAssistant(whisper: xora, ...)`. Fully offline,
    Android + iOS.
-4. **Xora Whisper AI — via Hugging Face API (no conversion):** upload
-   the 7 safetensors files (`Drive` has them only on Kaggle Output so
-   far — `model_whisper_tiny/whisper-tiny-hindi-final/`, 79.5 MB) to
-   Hugging Face (`mohddanish305/xora-whisper-ai`), then:
+4. **Xora Whisper AI — via Hugging Face API (no conversion):** the 6
+   safetensors files are already live on Hugging Face
+   (`mohddanish305/xora-whisper-ai`, 79.5 MB), so just use:
    ```dart
    WhisperTranscriber(modelId: 'mohddanish305/xora-whisper-ai')
    ```
-   Needs internet; the model runs server-side. Until the repo exists,
-   the default is the base `openai/whisper-small`.
+   Needs internet; the model runs server-side. If you don't pass a
+   `modelId`, the default is the base `openai/whisper-small`.
 5. **No Whisper yet:** the app uses the phone's on-device speech
    recognition (`DeviceSpeechTranscriber`, hi-IN) — it works today with
    no download.
