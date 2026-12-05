@@ -116,7 +116,13 @@ code("""# Step 3: Load Xora v5 from Hugging Face (continue fine-tuning from here
 from transformers import WhisperProcessor, WhisperForConditionalGeneration
 import torch
 MODEL_ID = "mohddanish305/xora-whisper-ai"
-processor = WhisperProcessor.from_pretrained(MODEL_ID)
+# NOTE 2026-12-05: v5 repo ki tokenizer.json purani transformers version se save
+# hui thi — current tokenizers library use parse nahi kar paati (merges format
+# + ek extra "retrieved_at" field; locally reproduce kiya: Tokenizer.from_file
+# fail, base tiny ki file OK). Fine-tuning se tokenizer badalta nahi hai, aur
+# v5 train hui thi base tiny ke tokenizer se hi — isliye processor base se lo.
+# Model weights phir bhi v5 repo (MODEL_ID) se aate hain.
+processor = WhisperProcessor.from_pretrained("openai/whisper-tiny")
 model = WhisperForConditionalGeneration.from_pretrained(MODEL_ID)
 model.generation_config.language = "hindi"
 model.generation_config.task = "transcribe"
