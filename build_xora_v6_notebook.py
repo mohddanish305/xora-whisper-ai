@@ -52,8 +52,11 @@ if torch.cuda.is_available():
 
 code("""# Step 2: Load data — FLEURS hi_in + hi-asr-1k (Common Voice Hindi, CC0)
 # hi-asr-1k verified 2026-12-05: NOT gated, train/audio me 800 mp3, metadata.tsv
-# columns file_name/text. load_dataset ka audiofolder train metadata.tsv ko
-# reliably nahi padhta, isliye snapshot_download + manual loop (safe rasta).
+# columns file_name/text. CAREFUL: metadata ke naam (common_voice_hi_*.mp3)
+# audio files (cv_*.mp3) se match NAHI karte — pairing ORDER se hai (row N ->
+# cv_00000N.mp3); test split ne 200/200 exact order se prove kiya (2026-12-05).
+# load_dataset ka audiofolder train metadata.tsv ko reliably nahi padhta,
+# isliye snapshot_download + manual loop (safe rasta).
 from datasets import load_dataset
 print("Loading FLEURS hi_in...")
 fleurs = load_dataset("google/fleurs", "hi_in")
@@ -67,11 +70,23 @@ repo = snapshot_download(repo_id="dhruvkys/hi-asr-1k", repo_type="dataset")
 meta = pd.read_csv(os.path.join(repo, "train", "metadata.tsv"), sep="\\t")
 print("hi-asr-1k train metadata rows:", len(meta), "| columns:", list(meta.columns))
 print(meta.head(2).to_dict("records"))
+# FIX 2026-12-05 (v6 run 1 fail — 0/9000 usable): train/metadata.tsv ke 9000 rows
+# ke naam common_voice_hi_*.mp3 hain, par train/audio me 800 files
+# cv_000001..cv_000800.mp3 hain — naam se 0 match. Test split ne prove kiya
+# (200/200 exact order, row i = cv_{801+i}): author files ko metadata rows
+# se ORDER se pair karta hai. Isliye train: row N (1-800) -> cv_00000N.mp3.
+assert len(meta) >= 800, "metadata me 800 rows bhi nahi — run roko"
+meta800 = meta.iloc[:800].reset_index(drop=True)
+missing = [f"cv_{i+1:06d}.mp3" for i in range(800)
+           if not os.path.exists(os.path.join(repo, "train", "audio", f"cv_{i+1:06d}.mp3"))]
+assert not missing, f"audio files missing: {missing[:5]} ... total {len(missing)}"
+print("order-pairing check: all 800 cv_000001..cv_000800.mp3 present")
 
 cv_rows = []
 skipped = 0
-for _, r in meta.iterrows():
-    path = os.path.join(repo, "train", "audio", r["file_name"])
+for i, r in meta800.iterrows():
+    fname = f"cv_{i+1:06d}.mp3"  # row N (1-based) -> cv_00000N.mp3
+    path = os.path.join(repo, "train", "audio", fname)
     text = str(r["text"]).strip()
     if not text or not os.path.exists(path):
         skipped += 1
@@ -91,7 +106,7 @@ for _, r in meta.iterrows():
     except Exception as e:
         skipped += 1
         if skipped <= 3:
-            print("cv skip:", r["file_name"], type(e).__name__, str(e)[:100])
+            print("cv skip:", fname, type(e).__name__, str(e)[:100])
 print(f"hi-asr-1k train usable: {len(cv_rows)} clips (skipped {skipped})")
 print("example cv row:", cv_rows[0]["transcription"] if cv_rows else "NONE")
 assert len(cv_rows) >= 700, "hi-asr-1k train clips too few — data load failed, run roko aur batao"
@@ -109,6 +124,37 @@ model.generation_config.forced_decoder_ids = None
 n_params = sum(p.numel() for p in model.parameters())
 print("loaded", MODEL_ID, "| params:", n_params/1e6, "M")
 print("fp16 size ~", n_params*2/1e6, "MB")
+""")
+
+code("""# Step 3b: Sanity check — kya order-pairing sahi hai?
+# cv_00000N.mp3 ka transcript metadata row N se match karna chahiye.
+# Pairing galat hui to 800 galat labels training kharab kar denge — isliye
+# training se PEHLE 3 clips v5 model se transcribe karke check karo.
+# v5 ka WER ~68% hai, isliye exact match nahi milega — word overlap dekho:
+# sahi pairing me avg overlap ~0.3-0.5 hota hai, galat pairing me ~0.
+from transformers import pipeline
+asr = pipeline("automatic-speech-recognition", model=model, tokenizer=processor.tokenizer,
+               feature_extractor=processor.feature_extractor,
+               device=0 if torch.cuda.is_available() else -1)
+def _words(s):
+    for ch in "\u0964.,!?;:'\\\"()":
+        s = s.replace(ch, " ")
+    return set(s.lower().split())
+overlaps = []
+for i in [0, 1, 2]:
+    clip = cv_rows[i]
+    text = clip["transcription"]
+    out = asr({"array": clip["audio"]["array"], "sampling_rate": 16000})["text"]
+    w_t, w_p = _words(out), _words(text)
+    ov = len(w_t & w_p) / max(len(w_p), 1)
+    overlaps.append(ov)
+    print(f"clip {i+1}: paired text   = {text}")
+    print(f"         v5 transcript = {out}")
+    print(f"         word overlap  = {ov:.2f}")
+avg_ov = sum(overlaps) / len(overlaps)
+print("avg word overlap:", round(avg_ov, 2))
+assert avg_ov >= 0.2, "PAIRING GALAT LAGTI HAI — v5 ke transcripts paired text se match nahi karte (avg overlap < 0.2). Run roko, pairing dobara check karo."
+print("Pairing OK — training ke liye 800 clips sahi lagte hain.")
 """)
 
 code("""# Step 4: Prepare data + training setup (6 epochs, lr 5e-6 — continued from v5)
