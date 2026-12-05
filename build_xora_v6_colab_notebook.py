@@ -63,10 +63,11 @@ print("Drive mounted. voice_command_ai folder exists:",
 """)
 
 code("""# Step 2: Load data — FLEURS hi_in + hi-asr-1k (Common Voice Hindi, CC0)
-# hi-asr-1k verified 2026-12-05: NOT gated, train/audio me 800 mp3, metadata.tsv
-# columns file_name/text. CAREFUL: metadata ke naam (common_voice_hi_*.mp3)
-# audio files (cv_*.mp3) se match NAHI karte — pairing ORDER se hai (row N ->
-# cv_00000N.mp3); test split ne 200/200 exact order se prove kiya (2026-12-05).
+# hi-asr-1k verified 2026-12-05: NOT gated, metadata.tsv columns file_name/text.
+# CORRECT FOLDER: train/clips/ (9000 mp3, naam common_voice_hi_*.mp3) — metadata
+# ke file_name se 9000/9000 match (verified 2026-12-05 16:30 IST). Pehle 800 rows
+# use karte hain. train/audio/ (cv_*.mp3) GALAT hai — wo test/audio ki duplicate
+# hain (train cv_000001 == test cv_000801, byte-identical) — kabhi use mat karo.
 # load_dataset ka audiofolder train metadata.tsv ko reliably nahi padhta,
 # isliye snapshot_download + manual loop (safe rasta).
 from datasets import load_dataset
@@ -77,28 +78,27 @@ print("FLEURS train:", len(fleurs["train"]), "| validation:", len(fleurs["valida
 
 from huggingface_hub import snapshot_download
 import os, pandas as pd, torchaudio, numpy as np
-print("Downloading hi-asr-1k (Common Voice Hindi, ~1000 short mp3s)...")
+print("Downloading hi-asr-1k (Common Voice Hindi, train/clips 9000 + test/clips 1000 mp3s)...")
 repo = snapshot_download(repo_id="dhruvkys/hi-asr-1k", repo_type="dataset")
 meta = pd.read_csv(os.path.join(repo, "train", "metadata.tsv"), sep="\\t")
 print("hi-asr-1k train metadata rows:", len(meta), "| columns:", list(meta.columns))
 print(meta.head(2).to_dict("records"))
-# FIX 2026-12-05 (v6 run 1 fail — 0/9000 usable): train/metadata.tsv ke 9000 rows
-# ke naam common_voice_hi_*.mp3 hain, par train/audio me 800 files
-# cv_000001..cv_000800.mp3 hain — naam se 0 match. Test split ne prove kiya
-# (200/200 exact order, row i = cv_{801+i}): author files ko metadata rows
-# se ORDER se pair karta hai. Isliye train: row N (1-800) -> cv_00000N.mp3.
+# FIX 2026-12-05 (v6 run 3 fail — Step 3b pairing 0.00): order-pairing GALAT tha.
+# train/audio cv_*.mp3 test/audio ki duplicate hain, isliye row N -> cv_00000N
+# galat text deta tha. SAHI pairing: metadata ka file_name (common_voice_hi_*.mp3)
+# train/clips/ se match karta hai (9000/9000 verified) — naam se pair karo.
 assert len(meta) >= 800, "metadata me 800 rows bhi nahi — run roko"
 meta800 = meta.iloc[:800].reset_index(drop=True)
-missing = [f"cv_{i+1:06d}.mp3" for i in range(800)
-           if not os.path.exists(os.path.join(repo, "train", "audio", f"cv_{i+1:06d}.mp3"))]
-assert not missing, f"audio files missing: {missing[:5]} ... total {len(missing)}"
-print("order-pairing check: all 800 cv_000001..cv_000800.mp3 present")
+missing = [str(r["file_name"]).strip() for _, r in meta800.iterrows()
+           if not os.path.exists(os.path.join(repo, "train", "clips", str(r["file_name"]).strip()))]
+assert not missing, f"audio files missing in train/clips: {missing[:5]} ... total {len(missing)}"
+print("name-pairing check: all 800 train/clips files present")
 
 cv_rows = []
 skipped = 0
 for i, r in meta800.iterrows():
-    fname = f"cv_{i+1:06d}.mp3"  # row N (1-based) -> cv_00000N.mp3
-    path = os.path.join(repo, "train", "audio", fname)
+    fname = str(r["file_name"]).strip()  # metadata ka naam == train/clips/ ka file
+    path = os.path.join(repo, "train", "clips", fname)
     text = str(r["text"]).strip()
     if not text or not os.path.exists(path):
         skipped += 1
@@ -144,8 +144,8 @@ print("loaded", MODEL_ID, "| params:", n_params/1e6, "M")
 print("fp16 size ~", n_params*2/1e6, "MB")
 """)
 
-code("""# Step 3b: Sanity check — kya order-pairing sahi hai?
-# cv_00000N.mp3 ka transcript metadata row N se match karna chahiye.
+code("""# Step 3b: Sanity check — kya name-pairing sahi hai?
+# train/clips file ka transcript uski metadata row ke text se match karna chahiye.
 # Pairing galat hui to 800 galat labels training kharab kar denge — isliye
 # training se PEHLE 3 clips v5 model se transcribe karke check karo.
 # v5 ka WER ~68% hai, isliye exact match nahi milega — word overlap dekho:
