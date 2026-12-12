@@ -13,11 +13,11 @@ Built for Mohd Danish's combined Tiny Intent Model.
 | Part | Model | Result |
 |---|---|---|
 | Understanding | Tiny Intent v3 CNN (1.14M params, ONNX int8 1.10 MB) | **96.2% test accuracy** (476 rows, unchanged test set — beats v2's 95.4%) |
-| Listening | Xora Whisper AI — fine-tuned Whisper-tiny, full 418-sample FLEURS hi_in test | **WER 68.1%** vs base whisper-tiny **261.7%** (193.5-point improvement); avg latency **0.77 s** |
+| Listening | Xora Whisper AI v6 — fine-tuned Whisper-tiny, full 418-sample FLEURS hi_in test | **WER 62.8%** vs base whisper-tiny **261.7%** (198.9-point improvement); avg latency **0.87 s** |
 | Listening (old) | Whisper-small fine-tuned on FLEURS Hindi | **WER 31.1%** vs base Whisper-small **77.6%** — but 926 MB, does not fit the 100 MB limit |
-| End-to-end | Whisper-small → Tiny Intent v2, 60 spoken Hindi commands | **24/60 (40%)** — correct on weather/time/timer/apps/calls; wrong on alarms with English numbers, dates heard as time, end/mute/hold calls heard as answer. The re-test with Xora + Tiny Intent v3 is still pending. |
+| End-to-end | Xora v6 → Tiny Intent v3, 5 spoken Hindi commands (quick check, 2026-12-09) | **4/5 (80%)** — alarm, timer, time, weather correct; "call kaat do" misheard as answer_call. Full 60-command re-test still pending. |
 
-Honest caveat: Xora's 68.1% WER is much worse than the fine-tuned
+Honest caveat: Xora v6's 62.8% WER is much worse than the fine-tuned
 Whisper-small's 31.1%. That is the under-100 MB trade-off — Xora is
 79.5 MB total, the small model is 926 MB. On short voice commands the
 real-world accuracy is better than on FLEURS read speech.
@@ -28,7 +28,7 @@ real-world accuracy is better than on FLEURS read speech.
 
 ```yaml
 dependencies:
-  flutter_voice_intent: ^0.2.2
+  flutter_voice_intent: ^0.2.3
 ```
 
 ## Setup — model files

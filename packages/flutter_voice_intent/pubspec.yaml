@@ -2,7 +2,7 @@ name: flutter_voice_intent
 description: >-
   Offline on-device voice commands for Flutter: Xora Whisper AI listens,
   Tiny Intent understands, Indian-accent TTS speaks.
-version: 0.2.2
+version: 0.2.3
 homepage: https://github.com/mohddanish305/xora-whisper-ai
 repository: https://github.com/mohddanish305/xora-whisper-ai
 

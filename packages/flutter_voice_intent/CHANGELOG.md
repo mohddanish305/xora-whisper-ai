@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.2.3 — 2026-12-12
+
+- **Xora Whisper AI v6** — continued fine-tune from v5 (FLEURS Hindi
+  2,120 + hi-asr-1k 800, 6 epochs, lr 5e-6). Full 418-sample WER
+  **62.8%** (v5 was 68.1%, base whisper-tiny 261.7%); first-100 WER
+  61.4%; avg latency 0.87 s. Model files (79.5 MB fp16) now live on
+  GitHub and Kaggle (v6) as well as Hugging Face.
+- **Xora v6 ONNX (int8, sherpa-onnx)** — new repo
+  `mohddanish305/xora-whisper-ai-onnx`: encoder + decoder + tokens,
+  **63.41 MB total** (decoder token embedding shrunk fp32→fp16).
+  Verified: the shrunk decoder loads and transcribes the same as the
+  original 89.62 MB decoder.
+- End-to-end quick check (2026-12-09, 5 spoken Hindi commands, Xora v6
+  + Tiny Intent v3): **4/5 (80%)** — alarm, timer, time, weather
+  correct; "call kaat do" misheard as answer_call. (Full 60-command
+  re-test still pending.)
+- README: install snippet now `^0.2.3`; benchmark and end-to-end
+  numbers updated to v6.
+
 ## 0.2.2 — 2026-12-05
 
 - **pub.dev score fixes (140 → 160 points):** shortened the package
