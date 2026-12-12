@@ -18,7 +18,7 @@ Works in Hindi (Devanagari), Hinglish (Roman script) and English.
 
 | Step | What | Model | Result |
 | --- | --- | --- | --- |
-| **1. Listen** 👂 | Speech → text | **Xora Whisper AI** (fine-tuned Whisper-tiny, Hindi) | WER **68.1%** (base tiny: 261.7%) |
+| **1. Listen** 👂 | Speech → text | **Xora Whisper AI v6** (fine-tuned Whisper-tiny, Hindi) | WER **62.8%** (base tiny: 261.7%) |
 | **2. Understand** 🧠 | Text → intent + slots | **Tiny Intent v3** (CNN, ONNX int8) | **96.2%** test accuracy |
 | **3. Act** ⚡ | Alarm, timer, call, open app | App code (regex slots) | On-device |
 | **4. Speak** 🔊 | Spoken reply | Male/female Indian-accent TTS | On-device |
@@ -31,16 +31,16 @@ Works in Hindi (Devanagari), Hinglish (Roman script) and English.
 
 ![Xora Whisper AI benchmark](docs/benchmark_xora_whisper.png)
 
-*FLEURS Hindi (hi_in) test set, Kaggle T4 x2 GPU, 28 Nov 2026. Full benchmark notebook: [`training/benchmark_xora_whisper.ipynb`](training/benchmark_xora_whisper.ipynb).*
+*FLEURS Hindi (hi_in) test set, v6 benchmark 8 Dec 2026 (Colab T4). Full benchmark notebook: [`training/benchmark_xora_whisper.ipynb`](training/benchmark_xora_whisper.ipynb).*
 
-| Test | Base whisper-tiny | **Xora Whisper AI** | Improvement |
+| Test | Base whisper-tiny | **Xora Whisper AI v6** | Improvement |
 | --- | --- | --- | --- |
-| WER, full test (418 samples) | 261.7% | **68.1%** | **193.5 points** |
-| WER, first 100 samples | 273.0% | **64.7%** | 208.3 points |
-| Avg latency | 1.09 s/sample | **0.77 s/sample** | 29% faster |
+| WER, full test (418 samples) | 261.7% | **62.8%** | **198.9 points** |
+| WER, first 100 samples | 273.0% | **61.4%** | 211.6 points |
+| Avg latency | 1.09 s/sample | **0.87 s/sample** | 20% faster |
 | Model size (fp16 + tokenizer) | ~75 MB | **79.5 MB** | Under the 100 MB limit ✅ |
 
-> ⚠️ **Honest caveat:** 68.1% WER is still far behind the fine-tuned Whisper-small's 31.1% — but that model is 926 MB and does not fit the 100 MB limit. That is the under-100 MB trade-off. On short voice commands, real-world accuracy is better than on FLEURS read speech.
+> ⚠️ **Honest caveat:** 62.8% WER is still far behind the fine-tuned Whisper-small's 31.1% — but that model is 926 MB and does not fit the 100 MB limit. That is the under-100 MB trade-off. On short voice commands, real-world accuracy is better than on FLEURS read speech.
 
 ### Tiny Intent v3 — the understanding model
 
