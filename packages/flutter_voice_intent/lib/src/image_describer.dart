@@ -28,9 +28,9 @@ class ImageDescriber {
   final String? hfToken;
 
   Map<String, String> get _headers => <String, String>{
-    if (hfToken != null && hfToken!.isNotEmpty)
-      'Authorization': 'Bearer $hfToken',
-  };
+        if (hfToken != null && hfToken!.isNotEmpty)
+          'Authorization': 'Bearer $hfToken',
+      };
 
   Future<String> _hfInference(String model, List<int> bytes) async {
     final res = await http
@@ -90,8 +90,8 @@ class ImageDescriber {
       if (res.statusCode == 200) {
         final json = jsonDecode(res.body);
         if (json is List && json.isNotEmpty) {
-          final hindi = (json.first['translation_text'] as String? ?? '')
-              .trim();
+          final hindi =
+              (json.first['translation_text'] as String? ?? '').trim();
           if (hindi.isNotEmpty) return hindi;
         }
       }

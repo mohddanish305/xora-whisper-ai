@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.4 — 2026-12-19
+
+- **Formatting fix:** ran `dart format` on the package (7 files) after a
+  pub.dev re-analysis flagged formatting issues in
+  `document_reader.dart` / `image_describer.dart` and dropped the score
+  to 150/160. No logic changes — this restores the full 160/160.
+
 ## 0.2.3 — 2026-12-12
 
 - **Xora Whisper AI v6** — continued fine-tune from v5 (FLEURS Hindi

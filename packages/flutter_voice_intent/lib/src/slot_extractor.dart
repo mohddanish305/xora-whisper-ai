@@ -116,8 +116,8 @@ class SlotExtractor {
   /// "6 baje", "subah 6 baje", "6:30", "6 30" -> "06:00" / "06:30".
   /// "subah" (morning) and "shaam" (evening) shift the hour.
   static String? _extractTime(String lower) {
-    final m = RegExp(r'(\d{1,2})(?::|\s+)?(\d{2})?\s*(baje)?')
-        .firstMatch(lower);
+    final m =
+        RegExp(r'(\d{1,2})(?::|\s+)?(\d{2})?\s*(baje)?').firstMatch(lower);
     if (m == null) return null;
     var hour = int.parse(m.group(1)!);
     final minute = m.group(2) != null ? int.parse(m.group(2)!) : 0;

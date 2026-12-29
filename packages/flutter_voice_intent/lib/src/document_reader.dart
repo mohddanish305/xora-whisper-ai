@@ -46,10 +46,8 @@ class DocumentReader {
   }
 
   static String _clean(String text) {
-    final lines = text
-        .split('\n')
-        .map((l) => l.trim())
-        .where((l) => l.isNotEmpty);
+    final lines =
+        text.split('\n').map((l) => l.trim()).where((l) => l.isNotEmpty);
     return lines.join('\n');
   }
 }

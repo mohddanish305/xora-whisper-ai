@@ -56,9 +56,8 @@ class VoiceChoice {
     await tts.setLanguage(language);
     await tts.setSpeechRate(1.0);
     final voices = await tts.getVoices as List<dynamic>? ?? <dynamic>[];
-    final hints = gender == VoiceGender.female
-        ? _femaleNameHints
-        : _maleNameHints;
+    final hints =
+        gender == VoiceGender.female ? _femaleNameHints : _maleNameHints;
     String? picked;
     for (final v in voices) {
       final map = v as Map<dynamic, dynamic>;

@@ -61,11 +61,11 @@ class VoiceAssistant {
     required DeviceActions actions,
     VoiceChoice? voice,
     Transcriber? whisper,
-  }) : _classifier = classifier,
-       _actions = actions,
-       _voice = voice ?? VoiceChoice(),
-       _whisper = whisper,
-       _tts = FlutterTts();
+  })  : _classifier = classifier,
+        _actions = actions,
+        _voice = voice ?? VoiceChoice(),
+        _whisper = whisper,
+        _tts = FlutterTts();
 
   final TinyIntentClassifier _classifier;
   final DeviceActions _actions;

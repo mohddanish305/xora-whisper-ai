@@ -124,7 +124,8 @@ class _DemoPageState extends State<DemoPage> {
       // (ModelDownloader.downloadXoraOnnx). Otherwise the assistant
       // uses the phone's on-device speech recognition.
       Transcriber? xora;
-      var xoraNote = 'Xora on-device nahi hai — phone ki speech recognition use ho rahi hai.';
+      var xoraNote =
+          'Xora on-device nahi hai — phone ki speech recognition use ho rahi hai.';
       try {
         final dir = await ModelDownloader().xoraOnnxDirIfDownloaded();
         if (dir != null) {

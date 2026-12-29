@@ -60,9 +60,9 @@ class TinyIntentClassifier {
     required OrtSession session,
     required Map<String, int> vocab,
     required Map<int, String> labels,
-  }) : _session = session,
-       _vocab = vocab,
-       _labels = labels;
+  })  : _session = session,
+        _vocab = vocab,
+        _labels = labels;
 
   static const int maxLen = 32;
   static const String _inputName = 'input';

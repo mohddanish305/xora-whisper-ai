@@ -28,7 +28,7 @@ real-world accuracy is better than on FLEURS read speech.
 
 ```yaml
 dependencies:
-  flutter_voice_intent: ^0.2.3
+  flutter_voice_intent: ^0.2.4
 ```
 
 ## Setup — model files
